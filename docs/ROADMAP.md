@@ -1,0 +1,79 @@
+# Development Roadmap — SpendWise
+
+| Attribute | Details |
+| :--- | :--- |
+| **Project** | SpendWise — Smart Expense Management & Analytics System |
+| **Owner** | Yash Ravindra Dalvi |
+| **Current Phase** | **Phase 2 — Complete (Pending Review)** |
+| **Last Updated** | 2026-12-25 |
+
+---
+
+## Progress Tracker
+
+| Phase | Title | Status | Target Focus |
+| :-: | :--- | :--- | :--- |
+| 1 | Requirements and Architecture | **Approved (with corrections)** | PRD, Architecture, DB, API, Test Strategy, Roadmap, README; `UDD-01`–`UDD-06` approved |
+| 2 | Project Initialization | **Complete (Security Reviewed, Pending Commit)** | `scripts/setup-java.ps1`, Git `main` + `.gitignore`, Spring Boot `4.1.4` + `mvnw`, fail-closed `/api/dev/status`, React/Vite + Recharts, dev proxy & `.env.example` |
+| 3 | Database Implementation | Not Started | Target **MariaDB 11.4 LTS** (`spendwise` & `spendwise_test`), Flyway migrations (`V1`, `V2`), JPA entities |
+| 4 | Authentication and Security | Not Started | Spring Security sessions, CSRF, CORS, BCrypt, auth/profile/demo APIs, security tests |
+| 5 | Transaction and Category APIs | Not Started | Category & Transaction CRUD, search, pagination, filtering, composite FK checks |
+| 6 | Budget, Dashboard, Analytics & Reports APIs | Not Started | Budgets, Dashboard summary, Analytics endpoints, CSV export, unit/integration tests |
+| 7 | Frontend Development | Not Started | Design system, dark/light themes, sidebar layout, pages, Recharts/Chart.js, UX states |
+| 8 | Frontend–Backend Integration | Not Started | API client with cookies/CSRF, auth guard, live CRUD, INR formatting, Demo Mode UX |
+| 9 | Software Testing and Automation | Not Started | JaCoCo coverage, BVA, security audit, Postman/Newman, Selenium + TestNG POM suite |
+| 10 | Docker and CI/CD | Not Started | Dockerfiles, `docker-compose.yml` (MariaDB 11.4 LTS), GitHub Actions pipeline |
+| 11 | Production Deployment | Not Started | HTTPS reverse proxy, prod env secrets, demo seeding/cleanup, smoke checks |
+| 12 | Documentation and Portfolio Integration | Not Started | Screenshots, demo walkthrough, OpenAPI/Swagger polish, resume/GitHub portfolio write-up |
+
+---
+
+## Phase Details & Completion Criteria
+
+### Phase 1: Requirements and Architecture *(Current)*
+- **Deliverables:** `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, `docs/API_CONTRACT.md`, `docs/TEST_STRATEGY.md`, `docs/ROADMAP.md`, `README.md`.
+- **Completion Criteria:** Environment verified without altering global configs; all 7 docs created, internally consistent, reviewed; zero application code written; approval requested.
+
+### Phase 2: Project Initialization
+- **Deliverables:** Process-scoped `scripts/setup-java.ps1` (preserving global Java 8 / Hadoop), Git repo on `main` + comprehensive `.gitignore`, `backend/` Spring Boot `4.1.4` with Maven Wrapper (`mvnw`/`mvnw.cmd`), modular package structure, dev-only `/api/dev/status` smoke endpoint, `frontend/` React + Vite + React Router + Axios + Recharts + Lucide React foundation with `/api` proxy, `backend/.env.example`, `frontend/.env.example`.
+- **Completion Criteria:** Java 21 script works; Maven Wrapper builds, tests, and packages without a DB; Spring Boot starts cleanly; React frontend builds, lints, and previews cleanly; Git clean of build artifacts and secrets; no global Windows configs modified.
+
+### Phase 3: Database Implementation
+- **Deliverables:** Target **MariaDB `11.4 LTS`** with separate `spendwise` and `spendwise_test` databases (dedicated credentials per `UDD-05`); Flyway `V1__init_schema.sql` & `V2__seed_default_categories.sql`; JPA entity mappings (`BaseAuditableEntity`, `User`, `DefaultCategoryTemplate`, `Category`, `Transaction`, `Budget`); repositories; Hibernate `ddl-auto=validate` verified.
+- **Completion Criteria:** Migrations run cleanly from scratch on MariaDB 11.4 LTS; composite FK, `CHECK`, `UNIQUE`, and `ON DELETE RESTRICT` rules verified via DB tests (including safe user/demo deletion order).
+
+### Phase 4: Authentication and Security
+- **Deliverables:** `SecurityConfig`, session cookie + `CookieCsrfTokenRepository`, CORS env allowlist, rate limiting filter, `GlobalExceptionHandler`, `/auth/*`, `/profile/*`, and Demo Mode auth foundation, unit & security tests.
+- **Completion Criteria:** Register clones default categories; login/logout/session persistence works; CSRF and `401`/`403`/`429` verified; zero password hashes leaked.
+
+### Phase 5: Transaction and Category APIs
+- **Deliverables:** Complete `/api/v1/categories` (6 endpoints) and `/api/v1/transactions` (5 endpoints), JPA Specifications for dynamic filtering/search/pagination, allowlisted sort fields, ownership + type validation tests.
+- **Completion Criteria:** All negative cases (IDOR, type mismatch, archived category, SQLi payloads, invalid pagination) pass automated tests.
+
+### Phase 6: Budget, Dashboard, Analytics & Reports APIs
+- **Deliverables:** `/api/v1/budgets` (6 endpoints incl. `copy`), `/api/v1/dashboard/summary`, `/api/v1/analytics/*` (5 endpoints), `/api/v1/reports/*` (3 endpoints incl. formula-safe CSV export), `/api/v1/demo/reset`.
+- **Completion Criteria:** All 37 planned API endpoints implemented; `BigDecimal` math verified; empty-period zero-filling and zero-denominator `null` deltas verified.
+
+### Phase 7: Frontend Development
+- **Deliverables:** Responsive SaaS layout (sidebar + topbar), CSS variable design tokens for Light/Dark/System themes, accessible contrast, reusable loading/empty/error components, INR formatter, all 9 pages built cleanly with mockable API layer (no hardcoded fake stats in real user views).
+- **Completion Criteria:** Production Vite build passes; responsive across desktop/tablet/mobile; keyboard accessible forms.
+
+### Phase 8: Frontend–Backend Integration
+- **Deliverables:** Wired API client (`credentials: 'include'`, `X-XSRF-TOKEN` bootstrap), Vite dev proxy, `ProtectedRoute`, end-to-end flows for auth, dashboard, transactions, categories, budgets, analytics charts, CSV export, profile, and Demo Mode.
+- **Completion Criteria:** All core user stories (`US-01`–`US-11`) work seamlessly against live MariaDB with zero console errors.
+
+### Phase 9: Software Testing and Automation
+- **Deliverables:** Full JUnit 5/Mockito suite with JaCoCo report, BVA parameterized tests, full security test matrix (`SEC-01`–`SEC-15`), Postman collection + Newman CLI run, Selenium WebDriver + TestNG POM suite.
+- **Completion Criteria:** Coverage targets measured and met; regression suite green; test report documented honestly.
+
+### Phase 10: Docker and CI/CD
+- **Deliverables:** Multi-stage `backend/Dockerfile`, `frontend/Dockerfile` (Nginx), `docker-compose.yml` upgrading MariaDB to `10.11+` / `11.4+` LTS, GitHub Actions workflow (build, backend tests, frontend lint/build, Newman checks).
+- **Completion Criteria:** One-command containerized startup verified; CI pipeline green on repository commits.
+
+### Phase 11: Production Deployment
+- **Deliverables:** Hosted backend, frontend, and managed MariaDB with HTTPS/TLS, production secrets configured in platform environment variables, `SESSION_COOKIE_SECURE=true`, demo cleanup scheduler active, uptime health check.
+- **Completion Criteria:** Live URL verified across auth, CRUD, charts, CSV export, and Demo Mode without exposing real credentials.
+
+### Phase 12: Documentation and Portfolio Integration
+- **Deliverables:** Updated `README.md` with honest final status, architecture/ERD diagrams, real UI screenshots (light + dark), OpenAPI/Swagger UI link, Postman badge, test report summary, and deployment instructions.
+- **Completion Criteria:** Portfolio-ready repository reviewed for zero secrets, zero dead links, and clear engineering narrative.

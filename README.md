@@ -1,0 +1,179 @@
+# SpendWise — Smart Expense Management & Analytics System
+
+![Status](https://img.shields.io/badge/Status-Phase%202%20(Initialized)-blue)
+![Java](https://img.shields.io/badge/Java-21%20LTS-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.4-brightgreen)
+![React](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-61DAFB)
+![MariaDB](https://img.shields.io/badge/Database%20Target-MariaDB%2011.4%20LTS-003545)
+![Currency](https://img.shields.io/badge/Default%20Currency-INR%20(%E2%82%B9)-emerald)
+
+> **Project Owner:** Yash Ravindra Dalvi
+> **Current Phase:** **Phase 2 Complete — Project Initialization & Development Foundation** (Database tables, authentication, and business modules are **not** implemented yet.)
+
+---
+
+## 1. Introduction
+
+**SpendWise** is an industry-oriented, full-stack personal expense management and analytics system built as a portfolio engineering project. It enables individuals to securely track income and expenses in INR (`₹`), organize records with custom categories, monitor monthly budgets with overspending indicators, visualize spending trends, and export clean CSV reports—without connecting to external bank accounts or exposing personal financial data.
+
+---
+
+## 2. Environment Prerequisites
+
+| Tool | Required / Verified Version | Notes |
+| :--- | :--- | :--- |
+| **OS** | Windows 11 (cross-platform scripts planned later) | Tested on Intel Core i3-5005U / 12 GB RAM |
+| **Java JDK** | **JDK 21 LTS** (`21.0.12.1`) | Global Java 8 / Hadoop env vars are preserved untouched |
+| **Node.js / npm** | Node `24.11.1` / npm `11.6.2` | For React + Vite frontend |
+| **Git** | `2.53.0` | Repository initialized on `main` |
+| **Maven** | Not required globally | Uses bundled Maven Wrapper (`mvnw.cmd` / Maven `3.10.2`) |
+| **MariaDB (Phase 3+)** | **MariaDB `11.4 LTS`** | Not required in Phase 2. *(Local XAMPP `10.4.32` is EOL and not a supported production target.)* |
+
+---
+
+## 3. Java 21 Process Setup (Windows PowerShell)
+
+To keep any existing Java 8 / Hadoop environment variables intact, **dot-source** `scripts/setup-java.ps1` in each PowerShell terminal before running Maven commands:
+
+```powershell
+# Default JDK path (C:\Program Files\Java\jdk-21.0.12.1)
+. .\scripts\setup-java.ps1
+
+# Override JDK path for another machine
+. .\scripts\setup-java.ps1 -JavaHome "D:\JDKs\jdk-21"
+
+# Or override via environment variable
+$env:SPENDWISE_JAVA_HOME = "D:\JDKs\jdk-21"
+. .\scripts\setup-java.ps1
+```
+
+> **Important:** The leading dot and space (`. `) runs the script in your **current session** so `JAVA_HOME` and `PATH` persist in that terminal without changing global Windows User or Machine environment variables.
+
+---
+
+## 4. Running Locally (Phase 2 Foundation)
+
+### Backend (Spring Boot `4.1.4` on port `8080`, no database required)
+```powershell
+. .\scripts\setup-java.ps1
+cd backend
+
+# Run automated tests and build executable JAR
+.\mvnw.cmd -B clean verify
+
+# Start development server (default fail-closed: /api/dev/status is DISABLED)
+.\mvnw.cmd spring-boot:run
+
+# Optional: start with explicit dev profile AND opt-in smoke endpoint
+$env:SPRING_PROFILES_ACTIVE = "dev"
+$env:SPENDWISE_DEV_STATUS_ENABLED = "true"
+.\mvnw.cmd spring-boot:run
+```
+- Dev-only smoke endpoint: `http://localhost:8080/api/dev/status` *(requires **both** `dev` profile and `SPENDWISE_DEV_STATUS_ENABLED=true`; returns `404` by default and is intentionally separate from `/api/v1/*`)*
+- Environment template: [backend/.env.example](backend/.env.example)
+
+### Frontend (React `19` + Vite `8` on port `5173`)
+```powershell
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start local dev server (proxies /api -> http://localhost:8080)
+npm run dev
+
+# Lint & production build
+npm run lint
+npm run build
+
+# Preview production build
+npm run preview
+```
+- Local preview URL: `http://localhost:5173/`
+- Environment template: [frontend/.env.example](frontend/.env.example)
+
+---
+
+## 5. Approved Technology Stack & Decisions
+
+- **Backend (`UDD-01`):** Java 21 LTS, **Spring Boot `4.1.4`** (latest stable 4.1.x), `spring-boot-starter-webmvc`, `spring-boot-starter-validation`, Maven Wrapper (`3.10.2`). *(Spring Security, JPA, MariaDB Connector/J, and Flyway will be added in Phases 3–4.)*
+- **Monetary Representation (`UDD-02`):** Two-decimal JSON strings (e.g., `"1250.50"`), Java `BigDecimal`, DB `DECIMAL(15,2)`.
+- **Frontend (`UDD-03`):** React `19`, Vite `8`, JavaScript, Plain CSS, React Router, Axios, **Recharts**, Lucide React.
+- **Demo Mode (`UDD-04`):** Temporary, isolated synthetic demo accounts per visitor with expiry and cleanup (planned for later phases).
+- **Database (`UDD-05`):** Target **MariaDB `11.4 LTS`** from Phase 3 onward with separate `spendwise` and `spendwise_test` databases.
+- **Java Setup (`UDD-06`):** Project-specific `scripts/setup-java.ps1` (no global Windows env modifications).
+- **DevOps (Planned):** Docker & GitHub Actions CI/CD in Phase 10.
+
+---
+
+## 6. Project Folder Structure
+
+```text
+spendwise/
+├── backend/
+│   ├── .mvn/wrapper/
+│   ├── src/
+│   │   ├── main/java/com/spendwise/
+│   │   │   ├── SpendwiseBackendApplication.java
+│   │   │   ├── config/        # DevStatusController (Phase 2 dev-only smoke check)
+│   │   │   ├── common/        # Planned shared DTOs, exceptions, MoneyUtils
+│   │   │   ├── auth/          # Planned Phase 4
+│   │   │   ├── user/          # Planned Phase 3–4
+│   │   │   ├── category/      # Planned Phase 3 & 5
+│   │   │   ├── transaction/   # Planned Phase 3 & 5
+│   │   │   ├── budget/        # Planned Phase 3 & 6
+│   │   │   ├── analytics/     # Planned Phase 6
+│   │   │   └── report/        # Planned Phase 6
+│   │   ├── main/resources/application.properties
+│   │   └── test/java/com/spendwise/
+│   ├── .env.example
+│   ├── mvnw / mvnw.cmd
+│   └── pom.xml
+├── frontend/
+│   ├── src/
+│   │   ├── components/        # LoadingState, ErrorState
+│   │   ├── layouts/           # AppLayout
+│   │   ├── pages/             # WelcomePage, NotFoundPage
+│   │   ├── services/          # apiClient.js (relative /api proxy)
+│   │   ├── styles/            # global.css (light/dark CSS variables)
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── eslint.config.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+├── docs/                      # Architecture, PRD, DB, API, Test & Roadmap docs
+├── scripts/
+│   └── setup-java.ps1
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 7. Documentation Index
+
+| Document | Contents |
+| :--- | :--- |
+| [docs/PRD.md](docs/PRD.md) | Product overview, personas, **42 functional requirements**, NFRs, user stories, acceptance criteria |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | ADRs, Mermaid diagrams, security architecture, approved `UDD-01`–`UDD-06` decisions |
+| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Mermaid ERD, **5 normalized tables**, composite FKs, MariaDB 11.4 LTS target, indexing |
+| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **37 planned `/api/v1/` endpoints**, two-decimal string money format, validation, pagination |
+| [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | Testing pyramid, BVA matrix, 15 security test cases, `spendwise_test` isolation, Selenium plan |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | 12-phase roadmap, deliverables, completion criteria, live progress tracker |
+
+---
+
+## 8. Development Status (Honest Snapshot)
+
+- **Completed:**
+  - **Phase 1:** Requirements, architecture, database design, API contract, test strategy, roadmap.
+  - **Phase 2:** Process-scoped Java 21 setup script, Git repo on `main` + `.gitignore`, Spring Boot `4.1.4` backend skeleton + dev-only smoke endpoint + passing tests/JAR packaging, React `19` + Vite `8` frontend foundation + `/api` proxy + lint/build/preview verification.
+- **Not Yet Implemented:** Database schemas/tables, Flyway migrations, Spring Security authentication, transaction/category/budget/analytics/report APIs, full UI dashboard/pages, Demo Mode, Docker, CI/CD, and deployment.
+
+---
+
+## 9. License
+
+Created for educational and portfolio demonstration purposes. License selection (e.g., MIT) will be finalized prior to public release.
