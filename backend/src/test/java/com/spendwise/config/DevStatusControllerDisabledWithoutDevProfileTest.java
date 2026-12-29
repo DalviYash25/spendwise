@@ -16,7 +16,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("prod")
-@TestPropertySource(properties = "spendwise.dev.status-endpoint.enabled=true")
+@TestPropertySource(properties = {
+    "spendwise.dev.status-endpoint.enabled=true",
+    "spring.autoconfigure.exclude="
+        + "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
+        + "org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration,"
+        + "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,"
+        + "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration",
+    "spring.data.jpa.repositories.enabled=false"
+})
 class DevStatusControllerDisabledWithoutDevProfileTest {
 
     @Autowired

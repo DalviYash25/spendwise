@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Project** | SpendWise — Smart Expense Management & Analytics System |
 | **Owner** | Yash Ravindra Dalvi |
-| **Current Phase** | **Phase 2 — Complete (Pending Review)** |
-| **Last Updated** | 2026-12-25 |
+| **Current Phase** | **Phase 3 — Complete (Pending Review)** |
+| **Last Updated** | 2026-12-29 |
 
 ---
 
@@ -14,8 +14,8 @@
 | Phase | Title | Status | Target Focus |
 | :-: | :--- | :--- | :--- |
 | 1 | Requirements and Architecture | **Approved (with corrections)** | PRD, Architecture, DB, API, Test Strategy, Roadmap, README; `UDD-01`–`UDD-06` approved |
-| 2 | Project Initialization | **Complete (Security Reviewed, Pending Commit)** | `scripts/setup-java.ps1`, Git `main` + `.gitignore`, Spring Boot `4.1.4` + `mvnw`, fail-closed `/api/dev/status`, React/Vite + Recharts, dev proxy & `.env.example` |
-| 3 | Database Implementation | Not Started | Target **MariaDB 11.4 LTS** (`spendwise` & `spendwise_test`), Flyway migrations (`V1`, `V2`), JPA entities |
+| 2 | Project Initialization | **Approved (Committed & Pushed)** | `scripts/setup-java.ps1`, Git `main` + `.gitignore`, Spring Boot `4.1.4` + `mvnw`, fail-closed `/api/dev/status`, React/Vite + Recharts, dev proxy & `.env.example` |
+| 3 | Database Implementation | **Complete (Verified, Pending Review)** | MariaDB `11.4.14` (`127.0.0.1:3307`), Flyway `V1`/`V2`, 5 JPA entities & repositories, `spendwise` & `spendwise_test` verified (16/16 backend tests) |
 | 4 | Authentication and Security | Not Started | Spring Security sessions, CSRF, CORS, BCrypt, auth/profile/demo APIs, security tests |
 | 5 | Transaction and Category APIs | Not Started | Category & Transaction CRUD, search, pagination, filtering, composite FK checks |
 | 6 | Budget, Dashboard, Analytics & Reports APIs | Not Started | Budgets, Dashboard summary, Analytics endpoints, CSV export, unit/integration tests |
@@ -30,7 +30,7 @@
 
 ## Phase Details & Completion Criteria
 
-### Phase 1: Requirements and Architecture *(Current)*
+### Phase 1: Requirements and Architecture
 - **Deliverables:** `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, `docs/API_CONTRACT.md`, `docs/TEST_STRATEGY.md`, `docs/ROADMAP.md`, `README.md`.
 - **Completion Criteria:** Environment verified without altering global configs; all 7 docs created, internally consistent, reviewed; zero application code written; approval requested.
 
@@ -39,8 +39,8 @@
 - **Completion Criteria:** Java 21 script works; Maven Wrapper builds, tests, and packages without a DB; Spring Boot starts cleanly; React frontend builds, lints, and previews cleanly; Git clean of build artifacts and secrets; no global Windows configs modified.
 
 ### Phase 3: Database Implementation
-- **Deliverables:** Target **MariaDB `11.4 LTS`** with separate `spendwise` and `spendwise_test` databases (dedicated credentials per `UDD-05`); Flyway `V1__init_schema.sql` & `V2__seed_default_categories.sql`; JPA entity mappings (`BaseAuditableEntity`, `User`, `DefaultCategoryTemplate`, `Category`, `Transaction`, `Budget`); repositories; Hibernate `ddl-auto=validate` verified.
-- **Completion Criteria:** Migrations run cleanly from scratch on MariaDB 11.4 LTS; composite FK, `CHECK`, `UNIQUE`, and `ON DELETE RESTRICT` rules verified via DB tests (including safe user/demo deletion order).
+- **Deliverables:** Target **MariaDB `11.4 LTS`** (`11.4.14-MariaDB` on `127.0.0.1:3307`) with separate `spendwise` and `spendwise_test` databases and three least-privilege accounts (`spendwise_app`, `spendwise_migrator`, `spendwise_test_user`); Flyway `V1__create_core_schema.sql` & `V2__seed_default_category_templates.sql`; JPA entity mappings (`BaseAuditableEntity`, `User`, `DefaultCategoryTemplate`, `Category`, `Transaction`, `Budget`); repositories; Hibernate `ddl-auto=validate` verified on both databases.
+- **Completion Criteria:** Migrations run cleanly from scratch on MariaDB 11.4 LTS; composite FK, `CHECK`, `UNIQUE`, and `ON DELETE RESTRICT` rules verified via DB tests (including safe user/demo deletion order). *(Verified 2026-12-29: 16/16 backend tests passed including 11/11 MariaDB integration tests; 5 tables, 13 templates, 35 domain constraints, and cross-DB/DDL isolation confirmed.)*
 
 ### Phase 4: Authentication and Security
 - **Deliverables:** `SecurityConfig`, session cookie + `CookieCsrfTokenRepository`, CORS env allowlist, rate limiting filter, `GlobalExceptionHandler`, `/auth/*`, `/profile/*`, and Demo Mode auth foundation, unit & security tests.

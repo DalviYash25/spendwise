@@ -33,8 +33,10 @@ param(
     )
 )
 
+$callerErrorActionPreference = $ErrorActionPreference
 $ErrorActionPreference = 'Stop'
 
+try {
 # Check whether the script was dot-sourced; warn clearly if invoked normally.
 if ($MyInvocation.InvocationName -ne '.') {
     Write-Warning "This script was not dot-sourced. To keep JAVA_HOME and PATH in your current PowerShell session, run: . .\scripts\setup-java.ps1"
@@ -95,4 +97,7 @@ Write-Host "  javac     = $($javacVersionOutput.Trim())"
 
 if ($javacVersionOutput -notmatch 'javac\s+21\.') {
     Write-Warning "Detected compiler is not Java 21. SpendWise targets JDK 21 LTS."
+}
+} finally {
+    $ErrorActionPreference = $callerErrorActionPreference
 }

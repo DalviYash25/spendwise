@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Test Lead** | Yash Ravindra Dalvi |
-| **Document Version** | 1.0.0 |
-| **Last Updated** | 2026-12-25 |
+| **Document Version** | 1.1.0 |
+| **Last Updated** | 2026-12-29 |
 
 ---
 
@@ -104,14 +104,33 @@ SpendWise adopts a risk-based test pyramid tailored for lightweight local execut
 
 ---
 
-## 7. Database Integrity Test Cases
-- Flyway migrations `V1` and `V2` apply cleanly on empty MariaDB schema.
-- Hibernate `ddl-auto=validate` starts without schema mismatch warnings.
-- Direct SQL `INSERT` of `amount = 0` or `-5.00` fails `CHECK` constraint.
-- Direct SQL `INSERT` of `INCOME` transaction with `EXPENSE` category fails composite FK.
-- Direct SQL `INSERT` of budget referencing `INCOME` category fails composite FK.
-- Direct SQL `DELETE` of category referenced by transactions fails `ON DELETE RESTRICT`.
-- Verify `EXPLAIN` plans on dashboard and paginated transaction queries hit `idx_txn_user_*` indexes.
+## 7. Database Integrity Test Cases (Phase 3 MariaDB `11.4` Suite)
+All database integrity tests run against isolated `spendwise_test` on MariaDB `11.4.14` (`127.0.0.1:3307`) with zero H2 or mock substitutions:
+1. Spring context startup with MariaDB `11.4`.
+2. Flyway `V1` and `V2` migrations applied cleanly to empty schema.
+3. Flyway `validate()` succeeds on repeat execution.
+4. Creation & persistence of all 5 entities (`User`, `DefaultCategoryTemplate`, `Category`, `Transaction`, `Budget`).
+5. Unique email constraint violation (`uq_users_email`).
+6. Duplicate `(user_id, type, name)` category constraint violation.
+7. Duplicate `(user_id, category_id, budget_year, budget_month)` budget constraint violation.
+8. Foreign key integrity rejection (non-existent `user_id` / `category_id`).
+9. Cross-user category reference rejection (composite FK).
+10. Income/expense type mismatch rejection (composite FK) + budget on `INCOME` category rejection.
+11. Negative monetary amount rejection (`CHECK amount > 0`, `amount_limit > 0`).
+12. Zero monetary amount rejection (`0.00`).
+13. `DECIMAL(15,2)` precision & scale round-trip (`BigDecimal`).
+14. User-scoped repository queries never leak another user's records.
+15. Default category template count = `13` (`4` `INCOME`, `9` `EXPENSE`).
+16. UTC millisecond timestamp persistence (`created_at`, `updated_at`).
+17. Safe category deletion (`RESTRICT` blocks deleting referenced category; succeeds once unreferenced).
+18. User deletion dependency behaviour (`RESTRICT` blocks deleting user with children; explicit child-first deletion `budgets -> transactions -> categories -> users` succeeds).
+19. Database isolation (`spendwise` vs. `spendwise_test` verified via active `DATABASE()` metadata query).
+
+**Phase 3 Execution Result (2026-12-29):** `mvnw.cmd -B clean verify` passed **16/16** tests (`0` failures, `0` errors, `0` skipped) on Java `21.0.12.1` against MariaDB `11.4.14`:
+- `MariaDbPersistenceIntegrationTest`: `11/11` (all schema, Flyway, precision, constraint, isolation, and child-first deletion tests)
+- `SpendwiseBackendApplicationTests`: `1/1`
+- Phase 2 regression tests (`DevStatusController*`): `4/4`
+- Frontend: `npm run lint` (`EXIT=0`) and `npm run build` (`EXIT=0`)
 
 ---
 

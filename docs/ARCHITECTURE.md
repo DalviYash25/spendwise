@@ -4,9 +4,9 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Architecture Style** | Modular Monolith (Layered N-Tier) |
-| **Document Version** | 1.0.0 |
-| **Status** | Phase 2 — Approved Architecture Baseline |
-| **Last Updated** | 2026-12-25 |
+| **Document Version** | 1.1.0 |
+| **Status** | Phase 3 — Persistence Baseline Verified on MariaDB `11.4.14` |
+| **Last Updated** | 2026-12-29 |
 
 ---
 
@@ -30,7 +30,7 @@ Given the portfolio goal and target development hardware (**Intel Core i3-5005U,
 | **ADR-003** | **`BigDecimal` + `DECIMAL(15,2)`** for all money | Eliminates IEEE-754 floating-point precision loss (e.g., `0.1 + 0.2 != 0.3`). | Slightly more verbose arithmetic and explicit rounding (`HALF_UP`); serialized as numeric strings or exact decimals in JSON (standardized below). |
 | **ADR-004** | **User-Owned Cloned Default Categories** (no `NULL user_id` shared rows) | Avoids MariaDB `NULL` uniqueness quirks, avoids InnoDB FK+generated column limits, enables per-user customization/archiving, and enforces uniform `user_id` ownership checks. | Small storage duplication (~12–15 tiny rows per user); mitigated by `default_category_templates` table. |
 | **ADR-005** | **Composite Foreign Keys `(category_id, user_id, type)`** | Guarantees same-user ownership AND income/expense type consistency directly inside MariaDB InnoDB as defense-in-depth beyond service validation. | Category `type` becomes immutable once created (aligned with financial auditability). |
-| **ADR-006** | **Flyway SQL Migrations** (`ddl-auto: validate`) | Repeatable, version-controlled schema evolution; prevents accidental Hibernate auto-DDL drift. | Requires `flyway-database-mysql` artifact alongside `flyway-core` on Flyway 10+. |
+| **ADR-006** | **Flyway SQL Migrations** (`ddl-auto: validate`) | Repeatable, version-controlled schema evolution; prevents accidental Hibernate auto-DDL drift. | Spring Boot `4.1.4` uses `spring-boot-starter-flyway` + `flyway-mysql` (`12.4.0`), with `clean-disabled=true`. |
 | **ADR-007** | **JSON API Monetary Values as Two-Decimal Strings** | Approved (`UDD-02`): serialize monetary amounts as exact two-decimal JSON strings (e.g., `"1250.50"`) backed by Java `BigDecimal` and DB `DECIMAL(15,2)`. | Avoids IEEE-754 drift across JSON/JS; frontend parses safely for Recharts display and formats via `Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })`. |
 | **ADR-008** | **Versioned REST API under `/api/v1/`** | Explicit contract stability for frontend, Postman/Newman, and future mobile/clients. | Path versioning adds minor boilerplate on future breaking changes. |
 
@@ -197,7 +197,7 @@ If validation fails at step 3, CSRF fails at step 2, or business rules fail at s
 | **Spring Web & Validation** | REST API Layer | Declarative routing, Jackson JSON, Jakarta Bean Validation. |
 | **Spring Data JPA / Hibernate** | ORM & Data Access | Clean repository abstractions, Criteria/Specification filtering, automatic MariaDB dialect detection. |
 | **MariaDB Connector/J** | JDBC Driver | Official native driver (`org.mariadb.jdbc.Driver`) avoids MySQL connector dialect mismatches. |
-| **Flyway** | Schema Migrations | Versioned SQL scripts; requires `flyway-core` + `flyway-database-mysql`. |
+| **Flyway** | Schema Migrations | Versioned SQL scripts via `spring-boot-starter-flyway` + `flyway-mysql` (`12.4.0`). |
 | **Maven Wrapper (`mvnw`)** | Build Tool | Reproducible builds without requiring global Maven install. |
 | **React + Vite (JavaScript)** | Frontend SPA | Fast HMR on i3-5005U, minimal bundle overhead, clean component architecture. |
 | **Plain CSS (CSS Variables)** | Styling | Zero runtime overhead, clean dark/light theme tokens, demonstrates strong CSS fundamentals. |

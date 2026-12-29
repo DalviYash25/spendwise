@@ -2,15 +2,17 @@
 
 | Attribute | Details |
 | :--- | :--- |
-| **Database Engine** | **MariaDB `11.4 LTS`** (Supported target from Phase 3 onward) — *Note: existing local XAMPP MariaDB `10.4.32` is EOL and NOT a supported target* |
+| **Database Engine** | **MariaDB `11.4 LTS`** (`11.4.14-MariaDB` verified on `127.0.0.1:3307`, service `SpendWiseMariaDB`) — *XAMPP MariaDB `10.4.32` is EOL and untouched* |
 | **Storage Engine** | `InnoDB` (ACID transactions, row-level locking, FK enforcement) |
 | **Character Set / Collation** | `utf8mb4` / `utf8mb4_unicode_ci` |
-| **Schema & Test Isolation** | Separate `spendwise` (dev) and `spendwise_test` (test) databases with dedicated credentials (`UDD-05`). No DB tables created in Phase 2. |
+| **Schema & Test Isolation** | Separate `spendwise` (dev) and `spendwise_test` (test) databases with dedicated least-privilege users (`spendwise_app`, `spendwise_migrator`, `spendwise_test_user`). |
+| **Migrations** | Flyway `12.4.0` (`flyway-mysql`) — `V1__create_core_schema.sql`, `V2__seed_default_category_templates.sql`, `clean-disabled=true` |
 | **Hibernate DDL Mode** | `validate` (never `update` or `create-drop` outside isolated scratch tests) |
 | **Timestamps** | `DATETIME(3)` stored in **UTC** (mapped to Java `java.time.Instant`) |
 | **Monetary Precision** | `DECIMAL(15, 2)` (max `9,999,999,999,999.99`, mapped to Java `BigDecimal`) |
-| **Document Version** | 1.0.0 |
-| **Last Updated** | 2026-12-25 |
+| **Document Version** | 1.1.0 |
+| **Verification Status** | Phase 3 Verified — Flyway `V1`/`V2` + Hibernate `validate` passed on `spendwise` and `spendwise_test` |
+| **Last Updated** | 2026-12-29 |
 
 ---
 
@@ -150,7 +152,7 @@ Read-only reference catalog copied into `categories` when a new user registers.
 
 **Constraints:** `UNIQUE KEY uq_default_cat_type_name (type, name)`
 
-**Planned Seed Templates (`V2__seed_default_categories.sql`):**
+**Seeded Templates (`V2__seed_default_category_templates.sql`):**
 - **INCOME (4):** `Salary`, `Freelance`, `Investment`, `Other Income`
 - **EXPENSE (9):** `Food & Dining`, `Groceries`, `Rent & Housing`, `Transport`, `Utilities`, `Healthcare`, `Shopping`, `Entertainment`, `Education`
 
@@ -162,7 +164,7 @@ User-owned income and expense categories (both cloned defaults and custom catego
 | Column | Data Type | Constraints | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT` | `PK`, `AUTO_INCREMENT`, `NOT NULL` | — | Surrogate primary key |
-| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE CASCADE` | — | Owner user ID |
+| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE RESTRICT` | — | Owner user ID |
 | `name` | `VARCHAR(60)` | `NOT NULL` | — | Category display name |
 | `type` | `VARCHAR(16)` | `NOT NULL`, `CHECK (type IN ('INCOME','EXPENSE'))` | — | Immutable category type |
 | `icon` | `VARCHAR(40)` | `NOT NULL` | `'tag'` | Frontend icon identifier |
@@ -173,7 +175,7 @@ User-owned income and expense categories (both cloned defaults and custom catego
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)` | UTC last update timestamp |
 
 **Constraints:**
-- `CONSTRAINT fk_categories_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
+- `CONSTRAINT fk_categories_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT`
 - `UNIQUE KEY uq_categories_user_type_name (user_id, type, name)`
 - `UNIQUE KEY uq_categories_id_user_type (id, user_id, type)` *(target for composite FKs in `transactions` and `budgets`)*
 
@@ -185,7 +187,7 @@ Individual income and expense ledger entries strictly owned by a single user.
 | Column | Data Type | Constraints | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT` | `PK`, `AUTO_INCREMENT`, `NOT NULL` | — | Surrogate primary key |
-| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE CASCADE` | — | Owner user ID |
+| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE RESTRICT` | — | Owner user ID |
 | `category_id` | `BIGINT` | `NOT NULL` | — | Linked category ID |
 | `type` | `VARCHAR(16)` | `NOT NULL`, `CHECK (type IN ('INCOME','EXPENSE'))` | — | Must match `categories.type` |
 | `amount` | `DECIMAL(15, 2)` | `NOT NULL`, `CHECK (amount > 0)` | — | Strictly positive INR amount |
@@ -197,10 +199,10 @@ Individual income and expense ledger entries strictly owned by a single user.
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)` | UTC last update timestamp |
 
 **Constraints:**
-- `CONSTRAINT fk_transactions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
+- `CONSTRAINT fk_transactions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT`
 - `CONSTRAINT fk_transactions_category_owner_type FOREIGN KEY (category_id, user_id, type) REFERENCES categories(id, user_id, type) ON DELETE RESTRICT`
 
-*(Note: `ON DELETE CASCADE` on `users` cleanly removes demo/deleted user accounts only after child rows cascade, OR if MariaDB blocks conflicting FK paths on `categories` -> `transactions`, verify deletion order in Phase 3 migration test! Specifically, InnoDB handles both FKs cascading from `users` cleanly only if `categories` deletion doesn't trigger `RESTRICT` while deleting `users` — **important verification item in Phase 3!** Safe solution: delete `transactions` and `budgets` first inside `@Transactional` service when deleting a user/demo account, or verify MariaDB behavior explicitly.)*
+*(Schema refinement implemented in Phase 3: ALL foreign keys use **`ON DELETE RESTRICT`** instead of mixing `CASCADE` on `users` with `RESTRICT` on `categories`. This eliminates ambiguous multi-path InnoDB cascade conflicts and prevents accidental mass deletion of financial ledgers. User/demo deletion executes explicitly in **child-first order** inside a transaction: `budgets` → `transactions` → `categories` → `users`.)*
 
 ---
 
@@ -210,7 +212,7 @@ Monthly spending caps for a user's `EXPENSE` categories.
 | Column | Data Type | Constraints | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT` | `PK`, `AUTO_INCREMENT`, `NOT NULL` | — | Surrogate primary key |
-| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE CASCADE` | — | Owner user ID |
+| `user_id` | `BIGINT` | `NOT NULL`, `FK -> users(id) ON DELETE RESTRICT` | — | Owner user ID |
 | `category_id` | `BIGINT` | `NOT NULL` | — | Expense category ID |
 | `category_type` | `VARCHAR(16)` | `NOT NULL`, `CHECK (category_type = 'EXPENSE')` | `'EXPENSE'` | Enforces expense-only budget |
 | `budget_year` | `SMALLINT UNSIGNED` | `NOT NULL`, `CHECK (budget_year BETWEEN 2000 AND 2100)` | — | Calendar year |
@@ -220,7 +222,7 @@ Monthly spending caps for a user's `EXPENSE` categories.
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)` | UTC last update timestamp |
 
 **Constraints:**
-- `CONSTRAINT fk_budgets_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
+- `CONSTRAINT fk_budgets_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT`
 - `CONSTRAINT fk_budgets_category_owner_expense FOREIGN KEY (category_id, user_id, category_type) REFERENCES categories(id, user_id, type) ON DELETE RESTRICT`
 - `UNIQUE KEY uq_budgets_user_cat_period (user_id, category_id, budget_year, budget_month)`
 
@@ -230,9 +232,9 @@ Monthly spending caps for a user's `EXPENSE` categories.
 
 | Parent Table | Child Table | Cardinality | Delete Rule | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| `users` | `categories` | `1 : N` | `CASCADE` | Every category belongs to one user |
-| `users` | `transactions` | `1 : N` | `CASCADE` | Every transaction belongs to one user |
-| `users` | `budgets` | `1 : N` | `CASCADE` | Every budget belongs to one user |
+| `users` | `categories` | `1 : N` | `RESTRICT` | Every category belongs to one user; child-first deletion |
+| `users` | `transactions` | `1 : N` | `RESTRICT` | Every transaction belongs to one user; child-first deletion |
+| `users` | `budgets` | `1 : N` | `RESTRICT` | Every budget belongs to one user; child-first deletion |
 | `categories` | `transactions` | `1 : N` | `RESTRICT` | Prevents orphan transactions; guides users to archive instead |
 | `categories` | `budgets` | `1 : N` | `RESTRICT` | Prevents orphan budgets; only `EXPENSE` categories allowed |
 
@@ -244,6 +246,7 @@ Indexes are ordered strictly with `user_id` as the leading column (leftmost pref
 
 | Table | Index Name | Columns | Primary Query Pattern Supported |
 | :--- | :--- | :--- | :--- |
+| `default_category_templates` | `idx_default_cat_active_sort` | `(is_active, type, sort_order)` | Active template lookup for Phase 4 signup cloning |
 | `users` | `uq_users_email` (UNIQUE) | `(email)` | Login & duplicate registration check |
 | `users` | `idx_users_demo_created` | `(is_demo, created_at)` | Scheduled cleanup of expired demo accounts |
 | `categories` | `uq_categories_user_type_name` (UNIQUE) | `(user_id, type, name)` | User category list & duplicate name check |
