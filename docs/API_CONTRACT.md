@@ -8,8 +8,8 @@
 | **Authentication** | Session cookie `SPENDWISE_SESSION` (`HttpOnly`, `SameSite=Lax`, `Secure` in prod) |
 | **CSRF Protection** | Header `X-XSRF-TOKEN` matching `XSRF-TOKEN` cookie on `POST`/`PUT`/`PATCH`/`DELETE` |
 | **Total Versioned Endpoints** | **37** endpoints under `/api/v1/` |
-| **Document Version** | 1.0.0 |
-| **Last Updated** | 2026-12-25 |
+| **Document Version** | 1.1.0 |
+| **Last Updated** | 2026-12-29 |
 
 > **Infrastructure Endpoint (Non-versioned, not counted in the 37 business endpoints):** Spring Boot Actuator `/actuator/health` may be enabled for container readiness checks in Phase 10, exposing only aggregate health status without internal details.
 
@@ -74,45 +74,45 @@ All `4xx` / `5xx` responses return:
 
 ## 2. Endpoint Index (37 Total)
 
-| # | Method | Path | Auth | Module |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | `GET` | `/api/v1/health` | Public | System |
-| 2 | `GET` | `/api/v1/auth/csrf` | Public | Auth |
-| 3 | `POST` | `/api/v1/auth/register` | Public | Auth |
-| 4 | `POST` | `/api/v1/auth/login` | Public | Auth |
-| 5 | `POST` | `/api/v1/auth/logout` | Auth | Auth |
-| 6 | `GET` | `/api/v1/auth/me` | Auth | Auth |
-| 7 | `POST` | `/api/v1/auth/demo` | Public | Auth / Demo |
-| 8 | `GET` | `/api/v1/profile` | Auth | Profile |
-| 9 | `PUT` | `/api/v1/profile` | Auth | Profile |
-| 10 | `PUT` | `/api/v1/profile/password` | Auth | Profile |
-| 11 | `GET` | `/api/v1/categories` | Auth | Categories |
-| 12 | `GET` | `/api/v1/categories/{id}` | Auth | Categories |
-| 13 | `POST` | `/api/v1/categories` | Auth | Categories |
-| 14 | `PUT` | `/api/v1/categories/{id}` | Auth | Categories |
-| 15 | `PATCH` | `/api/v1/categories/{id}/archive` | Auth | Categories |
-| 16 | `DELETE` | `/api/v1/categories/{id}` | Auth | Categories |
-| 17 | `GET` | `/api/v1/transactions` | Auth | Transactions |
-| 18 | `GET` | `/api/v1/transactions/{id}` | Auth | Transactions |
-| 19 | `POST` | `/api/v1/transactions` | Auth | Transactions |
-| 20 | `PUT` | `/api/v1/transactions/{id}` | Auth | Transactions |
-| 21 | `DELETE` | `/api/v1/transactions/{id}` | Auth | Transactions |
-| 22 | `GET` | `/api/v1/budgets` | Auth | Budgets |
-| 23 | `GET` | `/api/v1/budgets/{id}` | Auth | Budgets |
-| 24 | `POST` | `/api/v1/budgets` | Auth | Budgets |
-| 25 | `PUT` | `/api/v1/budgets/{id}` | Auth | Budgets |
-| 26 | `DELETE` | `/api/v1/budgets/{id}` | Auth | Budgets |
-| 27 | `POST` | `/api/v1/budgets/copy` | Auth | Budgets (MVP+) |
-| 28 | `GET` | `/api/v1/dashboard/summary` | Auth | Dashboard |
-| 29 | `GET` | `/api/v1/analytics/income-vs-expense` | Auth | Analytics |
-| 30 | `GET` | `/api/v1/analytics/category-breakdown` | Auth | Analytics |
-| 31 | `GET` | `/api/v1/analytics/spending-trends` | Auth | Analytics |
-| 32 | `GET` | `/api/v1/analytics/monthly-summary` | Auth | Analytics |
-| 33 | `GET` | `/api/v1/analytics/compare` | Auth | Analytics |
-| 34 | `GET` | `/api/v1/reports/transactions/export` | Auth | Reports |
-| 35 | `GET` | `/api/v1/reports/transactions/summary` | Auth | Reports |
-| 36 | `GET` | `/api/v1/reports/monthly` | Auth | Reports |
-| 37 | `POST` | `/api/v1/demo/reset` | Auth (Demo Only) | Demo (MVP+) |
+| # | Method | Path | Auth | Module | Status |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `GET` | `/api/v1/health` | Public | System | Planned |
+| 2 | `GET` | `/api/v1/auth/csrf` | Public | Auth | **Implemented (Phase 4)** |
+| 3 | `POST` | `/api/v1/auth/register` | Public | Auth | **Implemented (Phase 4)** |
+| 4 | `POST` | `/api/v1/auth/login` | Public | Auth | **Implemented (Phase 4)** |
+| 5 | `POST` | `/api/v1/auth/logout` | Auth | Auth | **Implemented (Phase 4)** |
+| 6 | `GET` | `/api/v1/auth/me` | Auth | Auth | **Implemented (Phase 4)** |
+| 7 | `POST` | `/api/v1/auth/demo` | Public | Auth / Demo | Planned |
+| 8 | `GET` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
+| 9 | `PUT` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
+| 10 | `PUT` | `/api/v1/profile/password` | Auth | Profile | **Implemented (Phase 4)** |
+| 11 | `GET` | `/api/v1/categories` | Auth | Categories | Planned |
+| 12 | `GET` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
+| 13 | `POST` | `/api/v1/categories` | Auth | Categories | Planned |
+| 14 | `PUT` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
+| 15 | `PATCH` | `/api/v1/categories/{id}/archive` | Auth | Categories | Planned |
+| 16 | `DELETE` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
+| 17 | `GET` | `/api/v1/transactions` | Auth | Transactions | Planned |
+| 18 | `GET` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
+| 19 | `POST` | `/api/v1/transactions` | Auth | Transactions | Planned |
+| 20 | `PUT` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
+| 21 | `DELETE` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
+| 22 | `GET` | `/api/v1/budgets` | Auth | Budgets | Planned |
+| 23 | `GET` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
+| 24 | `POST` | `/api/v1/budgets` | Auth | Budgets | Planned |
+| 25 | `PUT` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
+| 26 | `DELETE` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
+| 27 | `POST` | `/api/v1/budgets/copy` | Auth | Budgets (MVP+) | Planned |
+| 28 | `GET` | `/api/v1/dashboard/summary` | Auth | Dashboard | Planned |
+| 29 | `GET` | `/api/v1/analytics/income-vs-expense` | Auth | Analytics | Planned |
+| 30 | `GET` | `/api/v1/analytics/category-breakdown` | Auth | Analytics | Planned |
+| 31 | `GET` | `/api/v1/analytics/spending-trends` | Auth | Analytics | Planned |
+| 32 | `GET` | `/api/v1/analytics/monthly-summary` | Auth | Analytics | Planned |
+| 33 | `GET` | `/api/v1/analytics/compare` | Auth | Analytics | Planned |
+| 34 | `GET` | `/api/v1/reports/transactions/export` | Auth | Reports | Planned |
+| 35 | `GET` | `/api/v1/reports/transactions/summary` | Auth | Reports | Planned |
+| 36 | `GET` | `/api/v1/reports/monthly` | Auth | Reports | Planned |
+| 37 | `POST` | `/api/v1/demo/reset` | Auth (Demo Only) | Demo (MVP+) | Planned |
 
 ---
 

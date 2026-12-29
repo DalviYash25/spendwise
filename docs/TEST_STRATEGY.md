@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Test Lead** | Yash Ravindra Dalvi |
-| **Document Version** | 1.1.0 |
+| **Document Version** | 1.2.0 |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -131,6 +131,17 @@ All database integrity tests run against isolated `spendwise_test` on MariaDB `1
 - `SpendwiseBackendApplicationTests`: `1/1`
 - Phase 2 regression tests (`DevStatusController*`): `4/4`
 - Frontend: `npm run lint` (`EXIT=0`) and `npm run build` (`EXIT=0`)
+
+**Phase 4 Execution Result (2026-12-29):** `mvnw.cmd -B clean verify` passed **43/43** tests (`0` failures, `0` errors, `0` skipped) on Java `21.0.12.1` with Spring Security `7.1.4` against MariaDB `11.4.14` (`spendwise_test`):
+- `AuthAndSecurityIntegrationTest`: `11/11` (registration, email normalization, BCrypt hashing, 13 cloned categories, concurrent duplicate race, login/generic failure, session fixation rotation, logout invalidation, expired session `401`, CSRF enforcement & rotation, profile retrieval/update, protected field rejection, cross-user isolation, password change + multi-session revocation, default-deny, headers, safe errors, login `429` rate limit)
+- `RegistrationRollbackIntegrationTest`: `1/1` (atomic rollback on category persistence failure)
+- `StrongPasswordValidatorTest`: `13/13` (complexity & 72-byte BCrypt limit)
+- `InMemoryRateLimiterTest`: `2/2` (lockout, per-email isolation, reset, consume limit)
+- Phase 3 regression (`MariaDbPersistenceIntegrationTest`): `11/11`
+- Phase 2 regression (`DevStatusController*`): `4/4`
+- `SpendwiseBackendApplicationTests`: `1/1`
+- Live Tomcat E2E verification (`127.0.0.1:8080`, `dev` profile, `spendwise` DB): passed end-to-end with synthetic user cleaned up (`0` users, `0` categories left).
+- Frontend: `npm run lint` (`0` errors, `0` warnings) and `npm run build` (`vite v8.4.6`, passed).
 
 ---
 

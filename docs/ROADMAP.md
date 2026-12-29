@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Project** | SpendWise — Smart Expense Management & Analytics System |
 | **Owner** | Yash Ravindra Dalvi |
-| **Current Phase** | **Phase 3 — Complete (Pending Review)** |
+| **Current Phase** | **Phase 4 — Complete (Pending Review)** |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -15,8 +15,8 @@
 | :-: | :--- | :--- | :--- |
 | 1 | Requirements and Architecture | **Approved (with corrections)** | PRD, Architecture, DB, API, Test Strategy, Roadmap, README; `UDD-01`–`UDD-06` approved |
 | 2 | Project Initialization | **Approved (Committed & Pushed)** | `scripts/setup-java.ps1`, Git `main` + `.gitignore`, Spring Boot `4.1.4` + `mvnw`, fail-closed `/api/dev/status`, React/Vite + Recharts, dev proxy & `.env.example` |
-| 3 | Database Implementation | **Complete (Verified, Pending Review)** | MariaDB `11.4.14` (`127.0.0.1:3307`), Flyway `V1`/`V2`, 5 JPA entities & repositories, `spendwise` & `spendwise_test` verified (16/16 backend tests) |
-| 4 | Authentication and Security | Not Started | Spring Security sessions, CSRF, CORS, BCrypt, auth/profile/demo APIs, security tests |
+| 3 | Database Implementation | **Approved (Committed & Pushed — `8c2bede`)** | MariaDB `11.4.14` (`127.0.0.1:3307`), Flyway `V1`/`V2`, 5 JPA entities & repositories, `spendwise` & `spendwise_test` verified (16/16 backend tests) |
+| 4 | Authentication and Security | **Complete (Verified, Pending Review)** | Spring Security `7.1.4` sessions, SPA CSRF, BCrypt, rate limiting, `GlobalExceptionHandler`, 8 `/auth/*` & `/profile/*` APIs, minimal frontend auth client (**43/43** backend tests + live E2E) |
 | 5 | Transaction and Category APIs | Not Started | Category & Transaction CRUD, search, pagination, filtering, composite FK checks |
 | 6 | Budget, Dashboard, Analytics & Reports APIs | Not Started | Budgets, Dashboard summary, Analytics endpoints, CSV export, unit/integration tests |
 | 7 | Frontend Development | Not Started | Design system, dark/light themes, sidebar layout, pages, Recharts/Chart.js, UX states |

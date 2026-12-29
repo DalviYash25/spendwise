@@ -1,14 +1,14 @@
 # SpendWise — Smart Expense Management & Analytics System
 
-![Status](https://img.shields.io/badge/Status-Phase%202%20(Initialized)-blue)
+![Status](https://img.shields.io/badge/Status-Phase%204%20(Auth%20%26%20Security)-blue)
 ![Java](https://img.shields.io/badge/Java-21%20LTS-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.4-brightgreen)
 ![React](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-61DAFB)
-![MariaDB](https://img.shields.io/badge/Database%20Target-MariaDB%2011.4%20LTS-003545)
+![MariaDB](https://img.shields.io/badge/Database-MariaDB%2011.4.14%20LTS-003545)
 ![Currency](https://img.shields.io/badge/Default%20Currency-INR%20(%E2%82%B9)-emerald)
 
 > **Project Owner:** Yash Ravindra Dalvi
-> **Current Phase:** **Phase 2 Complete — Project Initialization & Development Foundation** (Database tables, authentication, and business modules are **not** implemented yet.)
+> **Current Phase:** **Phase 4 Complete (Pending Review) — Authentication, Authorization & Security** (MariaDB `11.4.14`, Flyway `V1`/`V2`, Spring Security `7.1.4` session + SPA CSRF auth, registration with transactional 13-category cloning, profile/password APIs, and minimal frontend auth client are implemented and verified. Business APIs for categories CRUD, transactions, budgets, dashboard, analytics, reports, and Demo Mode are **not** implemented yet.)
 
 ---
 
@@ -159,8 +159,10 @@ spendwise/
 | [docs/PRD.md](docs/PRD.md) | Product overview, personas, **42 functional requirements**, NFRs, user stories, acceptance criteria |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | ADRs, Mermaid diagrams, security architecture, approved `UDD-01`–`UDD-06` decisions |
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Mermaid ERD, **5 normalized tables**, composite FKs, MariaDB 11.4 LTS target, indexing |
-| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **37 planned `/api/v1/` endpoints**, two-decimal string money format, validation, pagination |
-| [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | Testing pyramid, BVA matrix, 15 security test cases, `spendwise_test` isolation, Selenium plan |
+| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **37 planned `/api/v1/` endpoints** (8 implemented in Phase 4), two-decimal string money format, validation, pagination |
+| [docs/AUTHENTICATION_SECURITY.md](docs/AUTHENTICATION_SECURITY.md) | Phase 4 security architecture: sessions, SPA CSRF, BCrypt, rate limiting, test results, known limitations |
+| [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) | Local MariaDB `11.4.14` setup, least-privilege users, env loader, Flyway & `spendwise_test` guide |
+| [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | Testing pyramid, BVA matrix, 15 security test cases, Phase 3 & 4 verified results, Selenium plan |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 12-phase roadmap, deliverables, completion criteria, live progress tracker |
 
 ---
@@ -169,8 +171,10 @@ spendwise/
 
 - **Completed:**
   - **Phase 1:** Requirements, architecture, database design, API contract, test strategy, roadmap.
-  - **Phase 2:** Process-scoped Java 21 setup script, Git repo on `main` + `.gitignore`, Spring Boot `4.1.4` backend skeleton + dev-only smoke endpoint + passing tests/JAR packaging, React `19` + Vite `8` frontend foundation + `/api` proxy + lint/build/preview verification.
-- **Not Yet Implemented:** Database schemas/tables, Flyway migrations, Spring Security authentication, transaction/category/budget/analytics/report APIs, full UI dashboard/pages, Demo Mode, Docker, CI/CD, and deployment.
+  - **Phase 2:** Process-scoped Java 21 setup script, Git repo on `main` + `.gitignore`, Spring Boot `4.1.4` backend skeleton + dev-only smoke endpoint, React `19` + Vite `8` frontend foundation + `/api` proxy.
+  - **Phase 3:** MariaDB `11.4.14` (`spendwise` & `spendwise_test`), Flyway `V1`/`V2`, 5 JPA entities & repositories, 16/16 backend tests verified (commit `8c2bede`).
+  - **Phase 4 (Pending Review):** Spring Security `7.1.4` stateful `SPENDWISE_SESSION` cookie auth, SPA CSRF (`XSRF-TOKEN` / `X-XSRF-TOKEN`), BCrypt hashing, registration with atomic 13-category cloning, login/logout/me, profile & password APIs with session revocation, global `ApiError` handling, in-memory rate limiting, minimal frontend auth/CSRF client (`apiClient.js`, `authService.js`, `AuthContext.jsx`), **43/43** backend tests passing, live Tomcat E2E verified, frontend lint/build green.
+- **Not Yet Implemented:** `/api/v1/health`, Demo Mode endpoints/seeding, category/transaction/budget/dashboard/analytics/report APIs, full UI dashboard/auth/business pages, Docker, CI/CD, and production deployment.
 
 ---
 

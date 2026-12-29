@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>Requires BOTH:
  * <ul>
- *   <li>Explicit {@code dev} Spring profile ({@code @Profile("dev")})</li>
+ *   <li>Explicit {@code dev} Spring profile without {@code prod} ({@code @Profile("dev & !prod")})</li>
  *   <li>Explicit property opt-in ({@code spendwise.dev.status-endpoint.enabled=true}, disabled by default)</li>
  * </ul>
  *
@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Must be removed before production release.
  */
 @RestController
-@Profile("dev")
+@Profile("dev & !prod")
 @ConditionalOnProperty(
     name = "spendwise.dev.status-endpoint.enabled",
     havingValue = "true",

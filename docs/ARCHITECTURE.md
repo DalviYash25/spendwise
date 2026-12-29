@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Architecture Style** | Modular Monolith (Layered N-Tier) |
-| **Document Version** | 1.1.0 |
-| **Status** | Phase 3 — Persistence Baseline Verified on MariaDB `11.4.14` |
+| **Document Version** | 1.2.0 |
+| **Status** | Phase 4 — Authentication, Authorization & Security Implemented (Pending Review) |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -165,15 +165,15 @@ If validation fails at step 3, CSRF fails at step 2, or business rules fail at s
 | :--- | :--- | :--- |
 | **Authentication** | Password Hashing | `BCryptPasswordEncoder` (strength configurable via `SECURITY_BCRYPT_STRENGTH`, default `10`–`12`, verified on i3-5005U). |
 | **Session** | Stateful Cookie Session | `SPENDWISE_SESSION` (`HttpOnly`, `SameSite=Lax`, `Secure` via `SESSION_COOKIE_SECURE=true` in prod). Timeout: `30m` idle (configurable). Session fixation protection (`changeSessionId()`). |
-| **CSRF** | Synchronizer / Double-Submit Token | `CookieCsrfTokenRepository.withHttpOnlyFalse()` + `SpaCsrfTokenRequestHandler` so React reads `XSRF-TOKEN` cookie and echoes `X-XSRF-TOKEN` header on `POST`/`PUT`/`PATCH`/`DELETE`. |
-| **CORS** | Explicit Origin Allowlist | Driven by `CORS_ALLOWED_ORIGINS` env var (e.g., `http://localhost:5173` in dev). `allowCredentials(true)`. Never `*` with credentials. |
+| **CSRF** | SPA Double-Submit Token | Spring Security `7.1.4` `.csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokenRepository))` (`CookieCsrfTokenRepository.withHttpOnlyFalse()`, `SameSite=Lax`, `Secure` in prod) + single-cookie rotation on register/login/logout/password change. |
+| **CORS** | Disabled by Default / Strict Allowlist | Same-origin via Vite dev proxy (`/api -> :8080`). Optional `CORS_ALLOWED_ORIGINS` rejects wildcard `*` when credentials are enabled. |
 | **Authorization** | Ownership Enforcement (IDOR Defense) | Controllers extract `userId` strictly from `SecurityContextHolder`—never from request body/query params. Repositories use `findByIdAndUserId(...)`. Composite FKs enforce ownership at DB level too. |
 | **Input Validation** | Strict Allowlisting | Jakarta Bean Validation (`@NotBlank`, `@Positive`, `@Digits(integer=13, fraction=2)`, `@Size`, `@Pattern`, `@Email`). Sort columns checked against static `Set<String>`. |
 | **SQL Injection** | Parameterized Queries | Spring Data JPA derived queries, JPQL/Criteria API with bound parameters. Zero string-concatenated SQL. LIKE wildcards escaped. |
 | **XSS & Headers** | Browser Hardening | React auto-escaping (no `dangerouslySetInnerHTML`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy` tailored for SPA. |
 | **CSV Injection** | Export Sanitization | Any CSV cell beginning with `=`, `+`, `-`, `@`, `\t`, or `\r` is prefixed with `'` before RFC-4180 quoting. |
 | **Secrets** | Env-Based Config | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS`, `APP_DEMO_ENABLED`, `APP_DEMO_PASSWORD`. `.env` is gitignored; only `.env.example` committed. |
-| **Abuse Protection** | Lightweight Rate Limiting | In-memory Bucket4j/fixed-window limiter on `/auth/login`, `/auth/register`, and `/auth/demo` (no Redis needed for single node). |
+| **Abuse Protection** | Lightweight Rate Limiting | Single-instance `InMemoryRateLimiter` (fixed-window + lockout) on `/api/v1/auth/login` (`5` fails / `60s` per IP+email) and `/api/v1/auth/register` (`10` / `60s` per IP). See `docs/AUTHENTICATION_SECURITY.md` for distributed replacement plan. |
 | **Error Privacy** | Safe Responses | Generic login failure (`INVALID_CREDENTIALS`), `404` on foreign resource IDs (prevents resource enumeration), no stack traces in HTTP bodies. |
 
 ### Session vs. JWT Trade-Off Summary
