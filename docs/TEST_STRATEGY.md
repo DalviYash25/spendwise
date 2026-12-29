@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Test Lead** | Yash Ravindra Dalvi |
-| **Document Version** | 1.3.0 |
+| **Document Version** | 1.4.0 |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -146,6 +146,14 @@ All database integrity tests run against isolated `spendwise_test` on MariaDB `1
 - `MoneyUtilsTest`: `24/24` (BVA min/max/invalid decimal strings and formatting)
 - Phase 2–4 regression suites: `52/52` (`AuthAndSecurityIntegrationTest` `11/11`, `RegistrationRollbackIntegrationTest` `1/1`, `StrongPasswordValidatorTest` `13/13`, `InMemoryRateLimiterTest` `5/5`, `ProductionSecurityValidatorTest` `5/5`, `MariaDbPersistenceIntegrationTest` `11/11`, `DevStatusController*` `5/5`, `SpendwiseBackendApplicationTests` `1/1`)
 - Live two-account Tomcat E2E verification (`127.0.0.1:8080`, `dev` profile, `spendwise` DB) + `EXPLAIN` index check passed; synthetic accounts cleaned up (`0` leftover rows).
+**Phase 6 Execution Result (2026-12-29):** `mvnw.cmd -B clean verify` passed **103/103** tests (`0` failures, `0` errors, `0` skipped) on Java `21.0.12.1` + MariaDB `11.4.14` (`spendwise_test`):
+- `Phase6ApiIntegrationTest`: `4/4` (health, budgets CRUD/calc/thresholds/copy/concurrent duplicate/archive/IDOR, dashboard/analytics/leap-year/large aggregates/zero-denominator, reports/CSV formula safety/Unicode/export limit/auth/CSRF)
+- `DemoModeIntegrationTest`: `3/3` (isolation, synthetic seeding, restrictions, reset, expiry `401`, cleanup preserving real accounts, cap)
+- `DemoRollbackIntegrationTest`: `1/1` (atomic rollback on seed failure)
+- `BudgetCalculationUtilsTest`: `1/1` (79.99/80.00/100.00/100.01% boundaries)
+- `CsvSanitizerTest`: `13/13` (formula injection, leading whitespace, RFC-4180, Unicode, trusted numeric/date columns)
+- Phase 2–5 regression suites: `81/81`
+- Live E2E (`127.0.0.1:8080`, `dev` profile, `spendwise` DB) + `EXPLAIN` covering-index check passed; synthetic accounts cleaned up (`0/0/0/0`).
 - Frontend: `npm run lint` (`0` errors, `0` warnings) and `npm run build` (`vite v8.4.6`, passed).
 
 ---

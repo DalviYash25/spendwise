@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Project** | SpendWise — Smart Expense Management & Analytics System |
 | **Owner** | Yash Ravindra Dalvi |
-| **Current Phase** | **Phase 5 — Complete (Pending Review)** |
+| **Current Phase** | **Phase 6 — Complete (Pending Review)** |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -17,8 +17,8 @@
 | 2 | Project Initialization | **Approved (Committed & Pushed)** | `scripts/setup-java.ps1`, Git `main` + `.gitignore`, Spring Boot `4.1.4` + `mvnw`, fail-closed `/api/dev/status`, React/Vite + Recharts, dev proxy & `.env.example` |
 | 3 | Database Implementation | **Approved (Committed & Pushed — `8c2bede`)** | MariaDB `11.4.14` (`127.0.0.1:3307`), Flyway `V1`/`V2`, 5 JPA entities & repositories, `spendwise` & `spendwise_test` verified (16/16 backend tests) |
 | 4 | Authentication and Security | **Approved (Committed & Pushed — `adc44eb`)** | Spring Security `7.1.4` sessions, SPA CSRF, BCrypt, prod fail-closed guards, bounded rate limiter, 8 `/auth/*` & `/profile/*` APIs (**52/52** backend tests) |
-| 5 | Transaction and Category APIs | **Complete (Verified, Pending Review)** | 6 `/categories` & 5 `/transactions` APIs, `MoneyUtils`/`StrictMoneyDeserializer`, JPA `Specification` + `@EntityGraph`, frontend services (**81/81** backend tests + live 2-user E2E) |
-| 6 | Budget, Dashboard, Analytics & Reports APIs | Not Started | Budgets, Dashboard summary, Analytics endpoints, CSV export, unit/integration tests |
+| 5 | Transaction and Category APIs | **Approved (Committed & Pushed — `39169e0`)** | 6 `/categories` & 5 `/transactions` APIs, `MoneyUtils`/`StrictMoneyDeserializer`, JPA `Specification` + `@EntityGraph`, frontend services (**81/81** backend tests) |
+| 6 | Budget, Dashboard, Analytics & Reports APIs | **Complete (Verified, Pending Review)** | All remaining 18 endpoints (37/37 total): `/health`, `/budgets*`, `/dashboard/summary`, `/analytics/*`, `/reports/*` + safe CSV export, isolated `/auth/demo` & `/demo/reset`, 5 frontend services (**103/103** backend tests + live E2E) |
 | 7 | Frontend Development | Not Started | Design system, dark/light themes, sidebar layout, pages, Recharts/Chart.js, UX states |
 | 8 | Frontend–Backend Integration | Not Started | API client with cookies/CSRF, auth guard, live CRUD, INR formatting, Demo Mode UX |
 | 9 | Software Testing and Automation | Not Started | JaCoCo coverage, BVA, security audit, Postman/Newman, Selenium + TestNG POM suite |

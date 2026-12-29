@@ -42,6 +42,10 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.spendwise.common.ApiErrorWriter;
+import com.spendwise.demo.DemoExpirationFilter;
+import com.spendwise.demo.DemoProperties;
+import com.spendwise.demo.DemoService;
+import com.spendwise.security.AuthSessionHelper;
 import com.spendwise.security.SecurityProperties;
 
 import tools.jackson.databind.ObjectMapper;
@@ -56,7 +60,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Configuration
 @EnableWebSecurity
-@EnableConfigurationProperties(SecurityProperties.class)
+@EnableConfigurationProperties({ SecurityProperties.class, DemoProperties.class })
 public class SecurityConfig {
 
     public static final String CSRF_COOKIE_NAME = "XSRF-TOKEN";
@@ -152,7 +156,9 @@ public class SecurityConfig {
         SecurityContextRepository securityContextRepository,
         SessionAuthenticationStrategy sessionAuthenticationStrategy,
         SessionRegistry sessionRegistry,
-        ApiErrorWriter apiErrorWriter
+        ApiErrorWriter apiErrorWriter,
+        ObjectProvider<DemoService> demoServiceProvider,
+        ObjectProvider<AuthSessionHelper> authSessionHelperProvider
     ) throws Exception {
         List<String> allowedOrigins = securityProperties.getCors().getAllowedOrigins()
             .stream()
@@ -219,10 +225,12 @@ public class SecurityConfig {
                 ))
             )
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/register").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
-                // Phase 2 dev-only smoke endpoint: controller bean only exists under @Profile("dev")
+                .requestMatchers(HttpMethod.POST, "/api/v1/auth/demo").permitAll()
+                // Phase 2 dev-only smoke endpoint: controller bean only exists under @Profile("dev & !prod")
                 // AND spendwise.dev.status-endpoint.enabled=true (otherwise returns 404 Not Found).
                 .requestMatchers(HttpMethod.GET, "/api/dev/status").permitAll()
                 .anyRequest().authenticated()
@@ -231,6 +239,15 @@ public class SecurityConfig {
                 new ConcurrentSessionFilter(sessionRegistry, expiredStrategy),
                 org.springframework.security.web.session.SessionManagementFilter.class
             );
+
+        DemoService demoService = demoServiceProvider.getIfAvailable();
+        AuthSessionHelper authSessionHelper = authSessionHelperProvider.getIfAvailable();
+        if (demoService != null && authSessionHelper != null) {
+            http.addFilterAfter(
+                new DemoExpirationFilter(demoService, authSessionHelper, apiErrorWriter),
+                org.springframework.security.web.session.SessionManagementFilter.class
+            );
+        }
 
         return http.build();
     }

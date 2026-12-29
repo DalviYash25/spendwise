@@ -76,13 +76,13 @@ All `4xx` / `5xx` responses return:
 
 | # | Method | Path | Auth | Module | Status |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `GET` | `/api/v1/health` | Public | System | Planned |
+| 1 | `GET` | `/api/v1/health` | Public | System | **Implemented (Phase 6)** |
 | 2 | `GET` | `/api/v1/auth/csrf` | Public | Auth | **Implemented (Phase 4)** |
 | 3 | `POST` | `/api/v1/auth/register` | Public | Auth | **Implemented (Phase 4)** |
 | 4 | `POST` | `/api/v1/auth/login` | Public | Auth | **Implemented (Phase 4)** |
 | 5 | `POST` | `/api/v1/auth/logout` | Auth | Auth | **Implemented (Phase 4)** |
 | 6 | `GET` | `/api/v1/auth/me` | Auth | Auth | **Implemented (Phase 4)** |
-| 7 | `POST` | `/api/v1/auth/demo` | Public | Auth / Demo | Planned |
+| 7 | `POST` | `/api/v1/auth/demo` | Public | Auth / Demo | **Implemented (Phase 6)** |
 | 8 | `GET` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
 | 9 | `PUT` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
 | 10 | `PUT` | `/api/v1/profile/password` | Auth | Profile | **Implemented (Phase 4)** |
@@ -97,22 +97,22 @@ All `4xx` / `5xx` responses return:
 | 19 | `POST` | `/api/v1/transactions` | Auth | Transactions | **Implemented (Phase 5)** |
 | 20 | `PUT` | `/api/v1/transactions/{id}` | Auth | Transactions | **Implemented (Phase 5)** |
 | 21 | `DELETE` | `/api/v1/transactions/{id}` | Auth | Transactions | **Implemented (Phase 5)** |
-| 22 | `GET` | `/api/v1/budgets` | Auth | Budgets | Planned |
-| 23 | `GET` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
-| 24 | `POST` | `/api/v1/budgets` | Auth | Budgets | Planned |
-| 25 | `PUT` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
-| 26 | `DELETE` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
-| 27 | `POST` | `/api/v1/budgets/copy` | Auth | Budgets (MVP+) | Planned |
-| 28 | `GET` | `/api/v1/dashboard/summary` | Auth | Dashboard | Planned |
-| 29 | `GET` | `/api/v1/analytics/income-vs-expense` | Auth | Analytics | Planned |
-| 30 | `GET` | `/api/v1/analytics/category-breakdown` | Auth | Analytics | Planned |
-| 31 | `GET` | `/api/v1/analytics/spending-trends` | Auth | Analytics | Planned |
-| 32 | `GET` | `/api/v1/analytics/monthly-summary` | Auth | Analytics | Planned |
-| 33 | `GET` | `/api/v1/analytics/compare` | Auth | Analytics | Planned |
-| 34 | `GET` | `/api/v1/reports/transactions/export` | Auth | Reports | Planned |
-| 35 | `GET` | `/api/v1/reports/transactions/summary` | Auth | Reports | Planned |
-| 36 | `GET` | `/api/v1/reports/monthly` | Auth | Reports | Planned |
-| 37 | `POST` | `/api/v1/demo/reset` | Auth (Demo Only) | Demo (MVP+) | Planned |
+| 22 | `GET` | `/api/v1/budgets` | Auth | Budgets | **Implemented (Phase 6)** |
+| 23 | `GET` | `/api/v1/budgets/{id}` | Auth | Budgets | **Implemented (Phase 6)** |
+| 24 | `POST` | `/api/v1/budgets` | Auth | Budgets | **Implemented (Phase 6)** |
+| 25 | `PUT` | `/api/v1/budgets/{id}` | Auth | Budgets | **Implemented (Phase 6)** |
+| 26 | `DELETE` | `/api/v1/budgets/{id}` | Auth | Budgets | **Implemented (Phase 6)** |
+| 27 | `POST` | `/api/v1/budgets/copy` | Auth | Budgets (MVP+) | **Implemented (Phase 6)** |
+| 28 | `GET` | `/api/v1/dashboard/summary` | Auth | Dashboard | **Implemented (Phase 6)** |
+| 29 | `GET` | `/api/v1/analytics/income-vs-expense` | Auth | Analytics | **Implemented (Phase 6)** |
+| 30 | `GET` | `/api/v1/analytics/category-breakdown` | Auth | Analytics | **Implemented (Phase 6)** |
+| 31 | `GET` | `/api/v1/analytics/spending-trends` | Auth | Analytics | **Implemented (Phase 6)** |
+| 32 | `GET` | `/api/v1/analytics/monthly-summary` | Auth | Analytics | **Implemented (Phase 6)** |
+| 33 | `GET` | `/api/v1/analytics/compare` | Auth | Analytics | **Implemented (Phase 6)** |
+| 34 | `GET` | `/api/v1/reports/transactions/export` | Auth | Reports | **Implemented (Phase 6)** |
+| 35 | `GET` | `/api/v1/reports/transactions/summary` | Auth | Reports | **Implemented (Phase 6)** |
+| 36 | `GET` | `/api/v1/reports/monthly` | Auth | Reports | **Implemented (Phase 6)** |
+| 37 | `POST` | `/api/v1/demo/reset` | Auth (Demo Only) | Demo (MVP+) | **Implemented (Phase 6)** |
 
 ---
 
