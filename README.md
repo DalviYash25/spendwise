@@ -1,6 +1,6 @@
 # SpendWise — Smart Expense Management & Analytics System
 
-![Status](https://img.shields.io/badge/Status-Phase%204%20(Auth%20%26%20Security)-blue)
+![Status](https://img.shields.io/badge/Status-Phase%205%20(Categories%20%26%20Transactions)-blue)
 ![Java](https://img.shields.io/badge/Java-21%20LTS-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.4-brightgreen)
 ![React](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-61DAFB)
@@ -8,7 +8,7 @@
 ![Currency](https://img.shields.io/badge/Default%20Currency-INR%20(%E2%82%B9)-emerald)
 
 > **Project Owner:** Yash Ravindra Dalvi
-> **Current Phase:** **Phase 4 Complete (Pending Review) — Authentication, Authorization & Security** (MariaDB `11.4.14`, Flyway `V1`/`V2`, Spring Security `7.1.4` session + SPA CSRF auth, registration with transactional 13-category cloning, profile/password APIs, and minimal frontend auth client are implemented and verified. Business APIs for categories CRUD, transactions, budgets, dashboard, analytics, reports, and Demo Mode are **not** implemented yet.)
+> **Current Phase:** **Phase 5 Complete (Pending Review) — Transaction & Category Management APIs** (`19` of `37` planned `/api/v1/` endpoints implemented and verified: auth/CSRF, profile/password, category CRUD/archive, and transaction CRUD/search/filter/pagination. Budgets, dashboard, analytics, reports, Demo Mode, and full UI remain scheduled for Phases 6–8.)
 
 ---
 
@@ -159,8 +159,9 @@ spendwise/
 | [docs/PRD.md](docs/PRD.md) | Product overview, personas, **42 functional requirements**, NFRs, user stories, acceptance criteria |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | ADRs, Mermaid diagrams, security architecture, approved `UDD-01`–`UDD-06` decisions |
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Mermaid ERD, **5 normalized tables**, composite FKs, MariaDB 11.4 LTS target, indexing |
-| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **37 planned `/api/v1/` endpoints** (8 implemented in Phase 4), two-decimal string money format, validation, pagination |
-| [docs/AUTHENTICATION_SECURITY.md](docs/AUTHENTICATION_SECURITY.md) | Phase 4 security architecture: sessions, SPA CSRF, BCrypt, rate limiting, test results, known limitations |
+| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **37 planned `/api/v1/` endpoints** (19 implemented across Phases 4–5), two-decimal string money format, validation, pagination |
+| [docs/AUTHENTICATION_SECURITY.md](docs/AUTHENTICATION_SECURITY.md) | Phase 4 security architecture: sessions, SPA CSRF, BCrypt, rate limiting, prod fail-closed guards |
+| [docs/TRANSACTION_CATEGORY_API.md](docs/TRANSACTION_CATEGORY_API.md) | Phase 5 category & transaction APIs, business rules, decimal handling, filtering/pagination, test results |
 | [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) | Local MariaDB `11.4.14` setup, least-privilege users, env loader, Flyway & `spendwise_test` guide |
 | [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | Testing pyramid, BVA matrix, 15 security test cases, Phase 3 & 4 verified results, Selenium plan |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 12-phase roadmap, deliverables, completion criteria, live progress tracker |
@@ -173,8 +174,9 @@ spendwise/
   - **Phase 1:** Requirements, architecture, database design, API contract, test strategy, roadmap.
   - **Phase 2:** Process-scoped Java 21 setup script, Git repo on `main` + `.gitignore`, Spring Boot `4.1.4` backend skeleton + dev-only smoke endpoint, React `19` + Vite `8` frontend foundation + `/api` proxy.
   - **Phase 3:** MariaDB `11.4.14` (`spendwise` & `spendwise_test`), Flyway `V1`/`V2`, 5 JPA entities & repositories, 16/16 backend tests verified (commit `8c2bede`).
-  - **Phase 4 (Pending Review):** Spring Security `7.1.4` stateful `SPENDWISE_SESSION` cookie auth, SPA CSRF (`XSRF-TOKEN` / `X-XSRF-TOKEN`), BCrypt hashing, registration with atomic 13-category cloning, login/logout/me, profile & password APIs with session revocation, global `ApiError` handling, in-memory rate limiting, minimal frontend auth/CSRF client (`apiClient.js`, `authService.js`, `AuthContext.jsx`), **43/43** backend tests passing, live Tomcat E2E verified, frontend lint/build green.
-- **Not Yet Implemented:** `/api/v1/health`, Demo Mode endpoints/seeding, category/transaction/budget/dashboard/analytics/report APIs, full UI dashboard/auth/business pages, Docker, CI/CD, and production deployment.
+  - **Phase 4:** Spring Security `7.1.4` stateful `SPENDWISE_SESSION` cookie auth, SPA CSRF, BCrypt, fail-closed `prod` validator, `@Profile("dev & !prod")` dev guard, bounded rate limiter, profile/password APIs (**52/52** backend tests, commit `adc44eb`).
+  - **Phase 5 (Pending Review):** Full `/api/v1/categories` (6 endpoints) and `/api/v1/transactions` (5 endpoints) APIs, strict `BigDecimal`/decimal-string handling (`MoneyUtils`, `StrictMoneyDeserializer`), JPA `Specification` filtering with LIKE escaping & deterministic pagination, `@EntityGraph` N+1 avoidance, frontend `categoryService.js` & `transactionService.js`, **81/81** backend tests passing, live two-account E2E & `EXPLAIN` verified, frontend lint/build green.
+- **Not Yet Implemented:** `/api/v1/health`, Demo Mode endpoints/seeding, budget/dashboard/analytics/report APIs, full UI dashboard/auth/business pages, Docker, CI/CD, and production deployment.
 
 ---
 

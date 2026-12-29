@@ -13,11 +13,20 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     List<Category> findByUserIdAndArchivedFalseOrderByTypeAscNameAsc(Long userId);
 
+    List<Category> findByUserIdAndTypeOrderByNameAsc(Long userId, TransactionType type);
+
     List<Category> findByUserIdAndTypeAndArchivedFalseOrderByNameAsc(Long userId, TransactionType type);
 
     Optional<Category> findByIdAndUserId(Long id, Long userId);
 
     boolean existsByUserIdAndTypeAndNameIgnoreCase(Long userId, TransactionType type, String name);
+
+    boolean existsByUserIdAndTypeAndNameIgnoreCaseAndIdNot(
+        Long userId,
+        TransactionType type,
+        String name,
+        Long excludedId
+    );
 
     void deleteByUserId(Long userId);
 }

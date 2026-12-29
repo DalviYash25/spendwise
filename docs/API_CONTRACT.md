@@ -86,17 +86,17 @@ All `4xx` / `5xx` responses return:
 | 8 | `GET` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
 | 9 | `PUT` | `/api/v1/profile` | Auth | Profile | **Implemented (Phase 4)** |
 | 10 | `PUT` | `/api/v1/profile/password` | Auth | Profile | **Implemented (Phase 4)** |
-| 11 | `GET` | `/api/v1/categories` | Auth | Categories | Planned |
-| 12 | `GET` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
-| 13 | `POST` | `/api/v1/categories` | Auth | Categories | Planned |
-| 14 | `PUT` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
-| 15 | `PATCH` | `/api/v1/categories/{id}/archive` | Auth | Categories | Planned |
-| 16 | `DELETE` | `/api/v1/categories/{id}` | Auth | Categories | Planned |
-| 17 | `GET` | `/api/v1/transactions` | Auth | Transactions | Planned |
-| 18 | `GET` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
-| 19 | `POST` | `/api/v1/transactions` | Auth | Transactions | Planned |
-| 20 | `PUT` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
-| 21 | `DELETE` | `/api/v1/transactions/{id}` | Auth | Transactions | Planned |
+| 11 | `GET` | `/api/v1/categories` | Auth | Categories | **Implemented (Phase 5)** |
+| 12 | `GET` | `/api/v1/categories/{id}` | Auth | Categories | **Implemented (Phase 5)** |
+| 13 | `POST` | `/api/v1/categories` | Auth | Categories | **Implemented (Phase 5)** |
+| 14 | `PUT` | `/api/v1/categories/{id}` | Auth | Categories | **Implemented (Phase 5)** |
+| 15 | `PATCH` | `/api/v1/categories/{id}/archive` | Auth | Categories | **Implemented (Phase 5)** |
+| 16 | `DELETE` | `/api/v1/categories/{id}` | Auth | Categories | **Implemented (Phase 5)** |
+| 17 | `GET` | `/api/v1/transactions` | Auth | Transactions | **Implemented (Phase 5)** |
+| 18 | `GET` | `/api/v1/transactions/{id}` | Auth | Transactions | **Implemented (Phase 5)** |
+| 19 | `POST` | `/api/v1/transactions` | Auth | Transactions | **Implemented (Phase 5)** |
+| 20 | `PUT` | `/api/v1/transactions/{id}` | Auth | Transactions | **Implemented (Phase 5)** |
+| 21 | `DELETE` | `/api/v1/transactions/{id}` | Auth | Transactions | **Implemented (Phase 5)** |
 | 22 | `GET` | `/api/v1/budgets` | Auth | Budgets | Planned |
 | 23 | `GET` | `/api/v1/budgets/{id}` | Auth | Budgets | Planned |
 | 24 | `POST` | `/api/v1/budgets` | Auth | Budgets | Planned |
@@ -245,9 +245,9 @@ All `4xx` / `5xx` responses return:
 - **200 OK:** Updated category DTO.
 
 #### 16. `DELETE /api/v1/categories/{id}` (Auth)
-- **Rule:** Deletes permanently **only** if zero transactions and zero budgets reference it.
+- **Rule:** Deletes permanently **only** if it is a custom category (`isDefault = false`) and zero transactions and zero budgets reference it. Default categories cannot be hard-deleted (archive instead).
 - **204 No Content**
-- **Errors:** `404 RESOURCE_NOT_FOUND`, `409 CONFLICT` (category has linked transactions/budgets; archive instead).
+- **Errors:** `404 RESOURCE_NOT_FOUND`, `409 CONFLICT` (default category or category has linked transactions/budgets; archive instead).
 
 ---
 

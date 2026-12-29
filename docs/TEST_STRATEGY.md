@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Test Lead** | Yash Ravindra Dalvi |
-| **Document Version** | 1.2.0 |
+| **Document Version** | 1.3.0 |
 | **Last Updated** | 2026-12-29 |
 
 ---
@@ -141,6 +141,11 @@ All database integrity tests run against isolated `spendwise_test` on MariaDB `1
 - Phase 2 regression (`DevStatusController*`): `4/4`
 - `SpendwiseBackendApplicationTests`: `1/1`
 - Live Tomcat E2E verification (`127.0.0.1:8080`, `dev` profile, `spendwise` DB): passed end-to-end with synthetic user cleaned up (`0` users, `0` categories left).
+**Phase 5 Execution Result (2026-12-29):** `mvnw.cmd -B clean verify` passed **81/81** tests (`0` failures, `0` errors, `0` skipped) on Java `21.0.12.1` + MariaDB `11.4.14` (`spendwise_test`):
+- `CategoryAndTransactionApiIntegrationTest`: `5/5` (all 47 required category, transaction, precision, filtering, pagination, LIKE-escaping, concurrency, IDOR, CSRF, and safe-error scenarios)
+- `MoneyUtilsTest`: `24/24` (BVA min/max/invalid decimal strings and formatting)
+- Phase 2–4 regression suites: `52/52` (`AuthAndSecurityIntegrationTest` `11/11`, `RegistrationRollbackIntegrationTest` `1/1`, `StrongPasswordValidatorTest` `13/13`, `InMemoryRateLimiterTest` `5/5`, `ProductionSecurityValidatorTest` `5/5`, `MariaDbPersistenceIntegrationTest` `11/11`, `DevStatusController*` `5/5`, `SpendwiseBackendApplicationTests` `1/1`)
+- Live two-account Tomcat E2E verification (`127.0.0.1:8080`, `dev` profile, `spendwise` DB) + `EXPLAIN` index check passed; synthetic accounts cleaned up (`0` leftover rows).
 - Frontend: `npm run lint` (`0` errors, `0` warnings) and `npm run build` (`vite v8.4.6`, passed).
 
 ---

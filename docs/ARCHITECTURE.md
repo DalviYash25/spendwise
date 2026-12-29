@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Architecture Style** | Modular Monolith (Layered N-Tier) |
-| **Document Version** | 1.2.0 |
-| **Status** | Phase 4 — Authentication, Authorization & Security Implemented (Pending Review) |
+| **Document Version** | 1.3.0 |
+| **Status** | Phase 5 — Transaction & Category Management APIs Implemented (Pending Review) |
 | **Last Updated** | 2026-12-29 |
 
 ---
