@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Project** | SpendWise — Smart Expense Management & Analytics System |
 | **Owner** | Yash Ravindra Dalvi |
-| **Current Phase** | **Phase 6 — Complete (Pending Review)** |
-| **Last Updated** | 2026-12-29 |
+| **Current Phase** | **Phase 7.1 — Complete (Pending Commit Approval)** |
+| **Last Updated** | 2026-12-30 |
 
 ---
 
@@ -18,8 +18,9 @@
 | 3 | Database Implementation | **Approved (Committed & Pushed — `8c2bede`)** | MariaDB `11.4.14` (`127.0.0.1:3307`), Flyway `V1`/`V2`, 5 JPA entities & repositories, `spendwise` & `spendwise_test` verified (16/16 backend tests) |
 | 4 | Authentication and Security | **Approved (Committed & Pushed — `adc44eb`)** | Spring Security `7.1.4` sessions, SPA CSRF, BCrypt, prod fail-closed guards, bounded rate limiter, 8 `/auth/*` & `/profile/*` APIs (**52/52** backend tests) |
 | 5 | Transaction and Category APIs | **Approved (Committed & Pushed — `39169e0`)** | 6 `/categories` & 5 `/transactions` APIs, `MoneyUtils`/`StrictMoneyDeserializer`, JPA `Specification` + `@EntityGraph`, frontend services (**81/81** backend tests) |
-| 6 | Budget, Dashboard, Analytics & Reports APIs | **Complete (Verified, Pending Review)** | All remaining 18 endpoints (37/37 total): `/health`, `/budgets*`, `/dashboard/summary`, `/analytics/*`, `/reports/*` + safe CSV export, isolated `/auth/demo` & `/demo/reset`, 5 frontend services (**103/103** backend tests + live E2E) |
-| 7 | Frontend Development | Not Started | Design system, dark/light themes, sidebar layout, pages, Recharts/Chart.js, UX states |
+| 6 | Budget, Dashboard, Analytics & Reports APIs | **Approved (Committed & Pushed — `4bf0e82`)** | All remaining 18 endpoints (37/37 total): `/health`, `/budgets*`, `/dashboard/summary`, `/analytics/*`, `/reports/*` + safe CSV export, isolated `/auth/demo` & `/demo/reset`, 5 frontend services (**103/103** backend tests + live E2E) |
+| 7 | Frontend Development | **Complete (Verified)** | Full React 19 + Recharts UI, Light/Dark/System themes, WCAG 2.2 AA components, lazy-loaded routes, all 37 `/api/v1/` endpoints wired (**20/20** baseline Vitest tests) |
+| 7.1 | Premium UI/UX Redesign & Interactive Experience | **Complete (Pending Commit Approval)** | Fintech design system, custom monogram & favicon, alternating landing page, interactive Product & Analytics showcases, bento features, 4-step journey, animated FAQ accordion, Midnight Navy sidebar, split Auth layout, hero Available Balance card, `prefers-reduced-motion` scroll reveals (**103/103** backend, **27/27** frontend, live QA across 5 viewports) |
 | 8 | Frontend–Backend Integration | Not Started | API client with cookies/CSRF, auth guard, live CRUD, INR formatting, Demo Mode UX |
 | 9 | Software Testing and Automation | Not Started | JaCoCo coverage, BVA, security audit, Postman/Newman, Selenium + TestNG POM suite |
 | 10 | Docker and CI/CD | Not Started | Dockerfiles, `docker-compose.yml` (MariaDB 11.4 LTS), GitHub Actions pipeline |
@@ -57,6 +58,10 @@
 ### Phase 7: Frontend Development
 - **Deliverables:** Responsive SaaS layout (sidebar + topbar), CSS variable design tokens for Light/Dark/System themes, accessible contrast, reusable loading/empty/error components, INR formatter, all 9 pages built cleanly with mockable API layer (no hardcoded fake stats in real user views).
 - **Completion Criteria:** Production Vite build passes; responsive across desktop/tablet/mobile; keyboard accessible forms.
+
+### Phase 7.1: Premium UI/UX Redesign & Interactive Experience
+- **Deliverables:** Updated [docs/FRONTEND_DESIGN.md](FRONTEND_DESIGN.md) v2.0.0, Midnight Navy/Royal Blue/Emerald/Teal/Soft Ivory/Amber design system, custom SVG logo & favicon, sticky landing navigation with active section highlighting, interactive Product Walkthrough & Recharts Analytics showcases, bento feature mini-previews, 4-step journey, truthful Security & Engineering panel, 2-column animated FAQ accordion, verified portfolio (`https://dalviyash25.github.io/`) & GitHub footer links, Midnight Navy sidebar rail, split Auth shell, hero Available Balance card with quick actions, and `prefers-reduced-motion`-safe scroll reveals.
+- **Completion Criteria:** All backend (`103/103`) and frontend (`27/27`) tests green, ESLint `0` errors, Vite production build green, live browser checks passing across `1440×900`, `1280×800`, `768×1024`, `390×844`, and `360×800`, pending Phase 7 acceptance items closed, zero secrets exposed.
 
 ### Phase 8: Frontend–Backend Integration
 - **Deliverables:** Wired API client (`credentials: 'include'`, `X-XSRF-TOKEN` bootstrap), Vite dev proxy, `ProtectedRoute`, end-to-end flows for auth, dashboard, transactions, categories, budgets, analytics charts, CSV export, profile, and Demo Mode.

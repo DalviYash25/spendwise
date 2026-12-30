@@ -1,11 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { setUnauthorizedHandler } from '../services/apiClient';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { ensureCsrfToken, setUnauthorizedHandler } from '../services/apiClient';
 import {
   getCurrentUser,
   loginUser,
   logoutUser,
   registerUser,
 } from '../services/authService';
+import { startDemoSession, resetDemoData } from '../services/demoService';
+import { useTheme } from './ThemeContext';
 
 const AuthContext = createContext(null);
 
@@ -13,28 +15,46 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
+  const [sessionExpiredNotice, setSessionExpiredNotice] = useState(false);
+  const { setThemePreference } = useTheme();
+  const userRef = useRef(null);
 
-  const loadCurrentUser = useCallback(async (signal) => {
-    try {
-      const current = await getCurrentUser(signal);
-      setUser(current);
-      setAuthError(null);
-      return current;
-    } catch (err) {
-      if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
-        return null;
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  const applyUser = useCallback(
+    (nextUser) => {
+      setUser(nextUser);
+      if (nextUser?.themePreference) {
+        setThemePreference(nextUser.themePreference);
       }
-      if (err?.response?.status === 401) {
+    },
+    [setThemePreference]
+  );
+
+  const loadCurrentUser = useCallback(
+    async (signal) => {
+      try {
+        const current = await getCurrentUser(signal);
+        applyUser(current);
+        setAuthError(null);
+        return current;
+      } catch (err) {
+        if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+          return null;
+        }
         setUser(null);
+        if (err?.response?.status !== 401) {
+          setAuthError(err?.response?.data?.message || null);
+        }
         return null;
+      } finally {
+        setLoading(false);
       }
-      setUser(null);
-      setAuthError(err?.response?.data?.message || null);
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [applyUser]
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,7 +63,7 @@ export function AuthProvider({ children }) {
     getCurrentUser(controller.signal)
       .then((current) => {
         if (active) {
-          setUser(current);
+          applyUser(current);
           setAuthError(null);
         }
       })
@@ -62,7 +82,14 @@ export function AuthProvider({ children }) {
         }
       });
 
-    setUnauthorizedHandler(() => {
+    setUnauthorizedHandler((error) => {
+      const wasDemo = Boolean(userRef.current?.isDemo);
+      const serverMsg = error?.response?.data?.message || '';
+      if (userRef.current) {
+        setSessionExpiredNotice(
+          wasDemo || /demo session has expired/i.test(serverMsg) ? 'demo' : 'session'
+        );
+      }
       setUser(null);
     });
 
@@ -71,20 +98,40 @@ export function AuthProvider({ children }) {
       controller.abort();
       setUnauthorizedHandler(null);
     };
-  }, []);
+  }, [applyUser]);
 
-  const login = useCallback(async (credentials) => {
-    setAuthError(null);
-    const authenticatedUser = await loginUser(credentials);
-    setUser(authenticatedUser);
-    return authenticatedUser;
-  }, []);
+  const login = useCallback(
+    async (credentials) => {
+      setAuthError(null);
+      setSessionExpiredNotice(false);
+      const authenticatedUser = await loginUser(credentials);
+      applyUser(authenticatedUser);
+      return authenticatedUser;
+    },
+    [applyUser]
+  );
 
-  const register = useCallback(async (payload) => {
+  const register = useCallback(
+    async (payload) => {
+      setAuthError(null);
+      setSessionExpiredNotice(false);
+      const createdUser = await registerUser(payload);
+      applyUser(createdUser);
+      return createdUser;
+    },
+    [applyUser]
+  );
+
+  const startDemo = useCallback(async () => {
     setAuthError(null);
-    const createdUser = await registerUser(payload);
-    setUser(createdUser);
-    return createdUser;
+    setSessionExpiredNotice(false);
+    const demoUser = await startDemoSession();
+    applyUser(demoUser);
+    return demoUser;
+  }, [applyUser]);
+
+  const resetDemo = useCallback(async () => {
+    return resetDemoData();
   }, []);
 
   const logout = useCallback(async () => {
@@ -93,24 +140,63 @@ export function AuthProvider({ children }) {
     } finally {
       setUser(null);
       setAuthError(null);
+      setSessionExpiredNotice(false);
+    }
+  }, []);
+
+  const clearSessionAfterPasswordChange = useCallback(async () => {
+    setUser(null);
+    setAuthError(null);
+    setSessionExpiredNotice(false);
+    try {
+      await ensureCsrfToken(true);
+    } catch {
+      // Next mutation will re-bootstrap CSRF token safely
     }
   }, []);
 
   const clearError = useCallback(() => setAuthError(null), []);
+  const clearExpiredNotice = useCallback(() => setSessionExpiredNotice(false), []);
 
   const value = useMemo(
     () => ({
       user,
+      // SpendWise stores and reports all ledger amounts in INR without FX conversion;
+      // keep ledger formatting pinned to INR so amounts are never misleadingly relabeled.
+      currency: 'INR',
+      preferredCurrency: user?.preferredCurrency || 'INR',
       isAuthenticated: Boolean(user),
+      isDemo: Boolean(user?.isDemo),
       loading,
       authError,
+      sessionExpiredNotice,
       login,
       register,
+      startDemo,
+      resetDemo,
       logout,
+      updateUser: applyUser,
       refreshUser: loadCurrentUser,
+      clearSessionAfterPasswordChange,
       clearError,
+      clearExpiredNotice,
     }),
-    [user, loading, authError, login, register, logout, loadCurrentUser, clearError]
+    [
+      user,
+      loading,
+      authError,
+      sessionExpiredNotice,
+      login,
+      register,
+      startDemo,
+      resetDemo,
+      logout,
+      applyUser,
+      loadCurrentUser,
+      clearSessionAfterPasswordChange,
+      clearError,
+      clearExpiredNotice,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

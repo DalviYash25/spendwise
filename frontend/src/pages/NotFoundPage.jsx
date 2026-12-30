@@ -1,21 +1,29 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Compass } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 
-function NotFoundPage() {
+export function NotFoundPage() {
+  const { isAuthenticated } = useAuth();
+  usePageTitle('Page Not Found');
+
   return (
-    <section className="state-box" aria-labelledby="not-found-title">
-      <div className="not-found-code" aria-hidden="true">404</div>
-      <h1 id="not-found-title" className="state-box-title">Page not found</h1>
-      <p className="state-box-message">
-        The route you requested does not exist in this Phase 2 foundation build.
-      </p>
-      <div className="actions-row">
-        <Link to="/" className="btn btn-primary">
-          <ArrowLeft size={15} aria-hidden="true" />
-          Back to Home
+    <div className="boot-loader" style={{ padding: 'var(--space-6)' }}>
+      <div className="state-panel" style={{ maxWidth: 480, width: '100%' }}>
+        <span className="state-icon" aria-hidden="true">
+          <Compass size={22} />
+        </span>
+        <div className="notfound-code" aria-hidden="true">404</div>
+        <h1 className="page-heading">Page not found</h1>
+        <p className="state-text">
+          The page you are looking for does not exist, may have moved, or the address might be mistyped.
+        </p>
+        <Link to={isAuthenticated ? '/dashboard' : '/'} className="btn btn-primary btn-pill">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>{isAuthenticated ? 'Back to Dashboard' : 'Back to Home'}</span>
         </Link>
       </div>
-    </section>
+    </div>
   );
 }
 
