@@ -146,12 +146,21 @@ export function TransactionsPage() {
   ]);
 
   const updateFilter = (key, value) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+    const nextFilters = { ...filters, [key]: value };
+    setFilters(nextFilters);
     setPage(0);
-    if (!dateRangeError || key === 'startDate' || key === 'endDate') {
-      setLoading(true);
-      setError('');
+    // Avoid stranding the page in a loading skeleton when the search input
+    // hasn't debounced yet or when the resulting date range is invalid.
+    if (key === 'search') {
+      return;
     }
+    const nextDateError = validateDateRange(nextFilters.startDate, nextFilters.endDate);
+    if (nextDateError) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError('');
   };
 
   const clearFilters = () => {

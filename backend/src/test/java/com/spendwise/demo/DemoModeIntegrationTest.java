@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -221,6 +227,74 @@ class DemoModeIntegrationTest {
             assertThatThrownBy(() -> demoService.createIsolatedDemoAccount("10.0.0.2"))
                 .isInstanceOf(com.spendwise.common.exception.TooManyRequestsException.class);
         } finally {
+            demoProperties.setMaxActiveAccounts(originalCap);
+        }
+    }
+
+    @Test
+    void expiredDemoSessionCanStartFreshDemoSessionWithout401() throws Exception {
+        MvcResult firstDemo = startDemo();
+        Long firstId = objectMapper.readTree(firstDemo.getResponse().getContentAsString()).get("id").asLong();
+        trackedUserIds.add(firstId);
+        MockHttpSession expiredSess = (MockHttpSession) firstDemo.getRequest().getSession(false);
+
+        jdbcTemplate.update(
+            "UPDATE users SET created_at = TIMESTAMPADD(MINUTE, -120, UTC_TIMESTAMP(3)) WHERE id = ?",
+            firstId
+        );
+
+        Cookie csrf = fetchCsrf();
+        MvcResult freshDemo = mockMvc.perform(post("/api/v1/auth/demo")
+                .session(expiredSess)
+                .cookie(csrf).header(CSRF_HEADER, csrf.getValue()))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.isDemo").value(true))
+            .andReturn();
+
+        Long freshId = objectMapper.readTree(freshDemo.getResponse().getContentAsString()).get("id").asLong();
+        trackedUserIds.add(freshId);
+        assertThat(freshId).isNotEqualTo(firstId);
+    }
+
+    @Test
+    void concurrentDemoCreationStrictlyEnforcesMaxActiveAccountCap() throws Exception {
+        int originalCap = demoProperties.getMaxActiveAccounts();
+        demoProperties.setMaxActiveAccounts(2);
+        int threads = 5;
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        CountDownLatch ready = new CountDownLatch(threads);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Long> createdIds = new CopyOnWriteArrayList<>();
+        AtomicInteger rejectedCount = new AtomicInteger(0);
+
+        try {
+            List<Future<?>> futures = new ArrayList<>();
+            for (int i = 0; i < threads; i++) {
+                final String ip = "10.99.0." + (i + 1);
+                futures.add(pool.submit(() -> {
+                    ready.countDown();
+                    try {
+                        start.await();
+                        User u = demoService.createIsolatedDemoAccount(ip);
+                        createdIds.add(u.getId());
+                    } catch (com.spendwise.common.exception.TooManyRequestsException ex) {
+                        rejectedCount.incrementAndGet();
+                    } catch (InterruptedException ex) {
+                        Thread.currentThread().interrupt();
+                    }
+                }));
+            }
+            ready.await();
+            start.countDown();
+            for (Future<?> f : futures) {
+                f.get();
+            }
+
+            trackedUserIds.addAll(createdIds);
+            assertThat(createdIds).hasSize(2);
+            assertThat(rejectedCount.get()).isEqualTo(threads - 2);
+        } finally {
+            pool.shutdownNow();
             demoProperties.setMaxActiveAccounts(originalCap);
         }
     }

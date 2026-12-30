@@ -1,6 +1,6 @@
 # SpendWise — Smart Expense Management & Analytics System
 
-![Status](https://img.shields.io/badge/Status-Phase%207.1%20(UI%2FUX%20Redesign%20Complete)-emerald)
+![Status](https://img.shields.io/badge/Status-Phase%208%20(Integration%20Hardened)-emerald)
 ![Java](https://img.shields.io/badge/Java-21%20LTS-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.4-brightgreen)
 ![React](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%208-61DAFB)
@@ -8,7 +8,7 @@
 ![Currency](https://img.shields.io/badge/Default%20Currency-INR%20(%E2%82%B9)-emerald)
 
 > **Project Owner:** Yash Ravindra Dalvi · [Portfolio](https://dalviyash25.github.io/) · [GitHub](https://github.com/DalviYash25)
-> **Current Phase:** **Phase 7.1 Complete (Pending Commit Approval) — Premium UI/UX Redesign & Interactive Experience Across All 37 `/api/v1/` Endpoints** (`103/103` backend tests, `27/27` Vitest frontend tests, ESLint `0` errors, Vite 8 production build green, live browser checks verified across 5 viewports.)
+> **Current Phase:** **Phase 8 Complete (Pending Review) — Full-Stack Integration Hardening & 37/37 Live API Verification** (`106/106` backend tests, `31/31` Vitest frontend tests, ESLint `0` errors, Vite 8 build green, `0` prod npm vulnerabilities, live browser E2E checks verified.)
 
 ---
 
@@ -165,7 +165,10 @@ spendwise/
 | [docs/TRANSACTION_CATEGORY_API.md](docs/TRANSACTION_CATEGORY_API.md) | Phase 5 category & transaction APIs, business rules, decimal handling, filtering/pagination |
 | [docs/BUDGET_ANALYTICS_REPORTS.md](docs/BUDGET_ANALYTICS_REPORTS.md) | Phase 6 budget, dashboard, analytics, reports, CSV formula safety, `EXPLAIN` observations |
 | [docs/DEMO_MODE.md](docs/DEMO_MODE.md) | Isolated per-visitor demo mode architecture, TTL expiry, rate limits, cleanup scheduler |
-| [docs/FRONTEND_DESIGN.md](docs/FRONTEND_DESIGN.md) | Phase 7 design system, themes, component architecture, routes, accessibility, and Vitest strategy |
+| [docs/FRONTEND_DESIGN.md](docs/FRONTEND_DESIGN.md) | Phase 7.1 design system, themes, component architecture, routes, accessibility, and Vitest strategy |
+| [docs/INTEGRATION_VERIFICATION.md](docs/INTEGRATION_VERIFICATION.md) | Phase 8 defects fixed, financial reconciliation, DB integrity, security, and performance results |
+| [docs/API_INTEGRATION_MATRIX.md](docs/API_INTEGRATION_MATRIX.md) | Complete live verification matrix across all 37 `/api/v1/` endpoints |
+| [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) | Single-instance limits and Phase 10/11 Docker, CI/CD, and HTTPS prerequisites |
 | [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) | Local MariaDB `11.4.14` setup, least-privilege users, env loader, Flyway & `spendwise_test` guide |
 | [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | Testing pyramid, BVA matrix, 15 security test cases, Phase 3 & 4 verified results, Selenium plan |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 12-phase roadmap, deliverables, completion criteria, live progress tracker |
@@ -182,8 +185,9 @@ spendwise/
   - **Phase 5:** Full `/api/v1/categories` (6) & `/api/v1/transactions` (5) APIs, strict `BigDecimal`/decimal-string handling, JPA `Specification` + LIKE escaping, frontend services (**81/81** backend tests, commit `39169e0`).
   - **Phase 6 (Approved — `4bf0e82`):** All remaining 18 endpoints (`/api/v1/health`, `/budgets*` + `/copy`, `/dashboard/summary`, `/analytics/*`, `/reports/*` incl. formula-safe CSV export, `/auth/demo`, `/demo/reset`), 5 frontend service modules, **103/103** backend tests passing.
   - **Phase 7 (Approved baseline):** Complete React 19 + Vite 8 + Recharts frontend with Light/Dark/System themes (zero-flash), collapsible sidebar & accessible mobile drawer, landing page, auth pages, Dashboard, Transactions, Categories, Budgets, Analytics, Reports/CSV export, Settings, isolated Demo Mode banner/reset, all 37 `/api/v1/` endpoints wired.
-  - **Phase 7.1 (Complete — Pending Commit Approval):** Premium fintech UI/UX redesign (`#0B1628` Midnight Navy, `#2563EB` Royal Blue, `#059669` Emerald, `#14B8A6` Teal, `#F8FAFC` Soft Ivory, `#F59E0B` Amber), custom SVG monogram & favicon, `Plus Jakarta Sans` + `Inter` typography, alternating landing page with sticky nav, interactive Product Walkthrough, bento feature mini-previews, 4-step journey, interactive Recharts Analytics showcase, truthful Security & Engineering panel, 2-column animated FAQ accordion, Back-to-Top button, verified portfolio/GitHub footer links, Midnight Navy sidebar rail, split Auth layout, hero Available Balance card with inline quick actions, `prefers-reduced-motion` scroll reveals, **103/103** backend tests, **27/27** Vitest frontend tests, ESLint `0` errors, Vite 8 build green, and live browser QA across 5 viewports (`0` console errors, `0` unexpected 4xx/5xx, `0` horizontal overflow).
-- **Not Yet Implemented:** Dedicated Phase 8 integration hardening/polish, Postman/Newman & Selenium WebDriver + TestNG E2E suites (Phase 9), Docker/CI/CD (Phase 10), and production deployment (Phase 11).
+  - **Phase 7.1 (Committed — `7bb51b5`):** Premium fintech UI/UX redesign (`#0B1628` Midnight Navy, `#2563EB` Royal Blue, `#059669` Emerald, `#14B8A6` Teal, `#F8FAFC` Soft Ivory, `#F59E0B` Amber), custom SVG monogram & favicon, `Plus Jakarta Sans` + `Inter` typography, alternating landing page with sticky nav, interactive Product Walkthrough, bento feature mini-previews, 4-step journey, interactive Recharts Analytics showcase, truthful Security & Engineering panel, 2-column animated FAQ accordion, Back-to-Top button, verified portfolio/GitHub footer links, Midnight Navy sidebar rail, split Auth layout, hero Available Balance card with inline quick actions, `prefers-reduced-motion` scroll reveals.
+  - **Phase 8 (Complete — Pending Review):** Full-stack integration hardening across all **37/37 `/api/v1/` endpoints** (`DEF-01`–`DEF-07` resolved: exact `BigDecimal` budget rounding classification, single-JVM `ReentrantLock` demo capacity enforcement, expired-demo restart exemption on `POST /api/v1/auth/demo`, infinite-skeleton fixes in `TransactionsPage`/`ReportsPage`, CSV Blob `ApiError` decoding, zero-token `BroadcastChannel` multi-tab logout + synchronous `userRef`), **`106/106`** backend tests, **`31/31`** Vitest frontend tests, ESLint `0` errors, Vite 8 build green, `0` prod npm vulnerabilities, DB integrity verified (`35` constraints, `0` orphans), and Phase 10/11 production readiness documented.
+- **Not Yet Implemented:** Postman/Newman & Selenium WebDriver + TestNG E2E suites (Phase 9), Docker/CI/CD (Phase 10), and production deployment (Phase 11).
 
 ---
 

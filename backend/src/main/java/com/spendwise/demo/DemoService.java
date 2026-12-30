@@ -11,6 +11,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -62,6 +63,8 @@ public class DemoService {
     private final SessionRegistry sessionRegistry;
     private final DemoProperties demoProperties;
     private final TransactionTemplate transactionTemplate;
+    // Serializes capacity count-and-insert within a single JVM instance to prevent TOCTOU races.
+    private final ReentrantLock demoCapacityLock = new ReentrantLock();
 
     public DemoService(
         UserRepository userRepository,
@@ -87,7 +90,6 @@ public class DemoService {
         this.transactionTemplate = transactionTemplate;
     }
 
-    @Transactional
     public User createIsolatedDemoAccount(String clientIp) {
         if (!demoProperties.isEnabled()) {
             throw new ForbiddenException("Demo mode is currently disabled.");
@@ -100,36 +102,46 @@ public class DemoService {
             "Too many demo session requests. Please try again later."
         );
 
-        Instant activeCutoff = Instant.now().minus(demoProperties.getTtlMinutes(), ChronoUnit.MINUTES);
-        long activeDemos = userRepository.countByDemoTrueAndCreatedAtAfter(activeCutoff);
-        if (activeDemos >= demoProperties.getMaxActiveAccounts()) {
-            throw new TooManyRequestsException(
-                "Maximum active demo accounts reached. Please try again shortly.",
-                60L
-            );
-        }
-
         String uniqueSuffix = UUID.randomUUID().toString().replace("-", "");
         String email = "demo-" + uniqueSuffix + "@demo.spendwise.local";
         // Cryptographically random 256-bit unexposed secret (43 URL-safe chars, within BCrypt's 72-byte limit).
         byte[] entropy = new byte[32];
         new SecureRandom().nextBytes(entropy);
         String randomSecret = Base64.getUrlEncoder().withoutPadding().encodeToString(entropy);
+        String passwordHash = passwordEncoder.encode(randomSecret);
 
-        User demoUser = new User();
-        demoUser.setFullName("Demo Visitor");
-        demoUser.setEmail(email);
-        demoUser.setPasswordHash(passwordEncoder.encode(randomSecret));
-        demoUser.setRole(UserRole.USER);
-        demoUser.setPreferredCurrency(CurrencyCode.INR);
-        demoUser.setThemePreference(ThemePreference.SYSTEM);
-        demoUser.setBudgetAlertThresholdPct((short) 80);
-        demoUser.setDemo(true);
-        demoUser.setActive(true);
+        // Lock around the entire transaction so the commit finishes before releasing,
+        // guaranteeing strict enforcement of maxActiveAccounts under concurrent requests.
+        demoCapacityLock.lock();
+        try {
+            return transactionTemplate.execute(status -> {
+                Instant activeCutoff = Instant.now().minus(demoProperties.getTtlMinutes(), ChronoUnit.MINUTES);
+                long activeDemos = userRepository.countByDemoTrueAndCreatedAtAfter(activeCutoff);
+                if (activeDemos >= demoProperties.getMaxActiveAccounts()) {
+                    throw new TooManyRequestsException(
+                        "Maximum active demo accounts reached. Please try again shortly.",
+                        60L
+                    );
+                }
 
-        User saved = userRepository.saveAndFlush(demoUser);
-        seedSyntheticDataForUser(saved);
-        return saved;
+                User demoUser = new User();
+                demoUser.setFullName("Demo Visitor");
+                demoUser.setEmail(email);
+                demoUser.setPasswordHash(passwordHash);
+                demoUser.setRole(UserRole.USER);
+                demoUser.setPreferredCurrency(CurrencyCode.INR);
+                demoUser.setThemePreference(ThemePreference.SYSTEM);
+                demoUser.setBudgetAlertThresholdPct((short) 80);
+                demoUser.setDemo(true);
+                demoUser.setActive(true);
+
+                User saved = userRepository.saveAndFlush(demoUser);
+                seedSyntheticDataForUser(saved);
+                return saved;
+            });
+        } finally {
+            demoCapacityLock.unlock();
+        }
     }
 
     @Transactional

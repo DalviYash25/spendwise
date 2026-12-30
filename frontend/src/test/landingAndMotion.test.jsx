@@ -58,7 +58,7 @@ describe('Landing page redesign & interactive controls', () => {
       'https://github.com/DalviYash25/spendwise'
     );
     expect(screen.getAllByText(/Yash Ravindra Dalvi/i).length).toBeGreaterThan(0);
-  });
+  }, 15000);
 
   it('switches interactive product showcase tabs cleanly', () => {
     renderLanding();

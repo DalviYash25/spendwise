@@ -238,7 +238,7 @@ public class BudgetService {
         BigDecimal remaining = BudgetCalculationUtils.remaining(limit, spent);
         BigDecimal overspent = BudgetCalculationUtils.overspent(limit, spent);
         BigDecimal utilization = BudgetCalculationUtils.utilizationPercent(limit, spent);
-        BudgetStatus status = BudgetCalculationUtils.status(utilization, thresholdPct);
+        BudgetStatus status = BudgetCalculationUtils.status(limit, spent, thresholdPct);
 
         return new BudgetItemResponse(
             budget.getId(),

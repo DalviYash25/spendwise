@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **System** | SpendWise — Smart Expense Management & Analytics System |
 | **Test Lead** | Yash Ravindra Dalvi |
-| **Document Version** | 1.5.0 |
-| **Last Updated** | 2026-12-29 |
+| **Document Version** | 1.6.0 |
+| **Last Updated** | 2026-12-30 |
 
 ---
 

@@ -462,8 +462,9 @@ export function ReportsPage() {
               className="field-control"
               value={filters.startDate}
               onChange={(e) => {
-                setSummaryLoading(true);
-                setFilters((prev) => ({ ...prev, startDate: e.target.value }));
+                const next = { ...filters, startDate: e.target.value };
+                setFilters(next);
+                setSummaryLoading(!validateDateRange(next.startDate, next.endDate));
               }}
             />
           </div>
@@ -475,8 +476,9 @@ export function ReportsPage() {
               className="field-control"
               value={filters.endDate}
               onChange={(e) => {
-                setSummaryLoading(true);
-                setFilters((prev) => ({ ...prev, endDate: e.target.value }));
+                const next = { ...filters, endDate: e.target.value };
+                setFilters(next);
+                setSummaryLoading(!validateDateRange(next.startDate, next.endDate));
               }}
             />
           </div>

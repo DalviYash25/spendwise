@@ -41,4 +41,30 @@ class BudgetCalculationUtilsTest {
         // Zero limit handled safely
         assertThat(BudgetCalculationUtils.utilizationPercent(BigDecimal.ZERO, new BigDecimal("10.00"))).isNull();
     }
+
+    @Test
+    void classifiesExactAmountsWithoutRoundingMisclassification() {
+        BigDecimal limit = new BigDecimal("10000.00");
+
+        // ₹10,000.01 / ₹10,000.00 displays as 100.00% rounded, yet MUST be EXCEEDED!
+        BigDecimal slightlyOver = new BigDecimal("10000.01");
+        assertThat(BudgetCalculationUtils.utilizationPercent(limit, slightlyOver)).isEqualByComparingTo("100.00");
+        assertThat(BudgetCalculationUtils.overspent(limit, slightlyOver)).isEqualByComparingTo("0.01");
+        assertThat(BudgetCalculationUtils.status(limit, slightlyOver, 80)).isEqualTo(BudgetStatus.EXCEEDED);
+
+        // ₹7,999.99 / ₹10,000.00 displays as 80.00% rounded, yet MUST remain ON_TRACK below 80%!
+        BigDecimal slightlyUnderThreshold = new BigDecimal("7999.99");
+        assertThat(BudgetCalculationUtils.utilizationPercent(limit, slightlyUnderThreshold)).isEqualByComparingTo("80.00");
+        assertThat(BudgetCalculationUtils.status(limit, slightlyUnderThreshold, 80)).isEqualTo(BudgetStatus.ON_TRACK);
+
+        // Exact ₹8,000.00 / ₹10,000.00 at 80% threshold -> WARNING
+        assertThat(BudgetCalculationUtils.status(limit, new BigDecimal("8000.00"), 80)).isEqualTo(BudgetStatus.WARNING);
+
+        // Exact ₹10,000.00 / ₹10,000.00 -> WARNING (not exceeded)
+        assertThat(BudgetCalculationUtils.status(limit, new BigDecimal("10000.00"), 80)).isEqualTo(BudgetStatus.WARNING);
+
+        // Null / zero limit guards
+        assertThat(BudgetCalculationUtils.status(BigDecimal.ZERO, BigDecimal.TEN, 80)).isEqualTo(BudgetStatus.ON_TRACK);
+        assertThat(BudgetCalculationUtils.status(null, BigDecimal.TEN, 80)).isEqualTo(BudgetStatus.ON_TRACK);
+    }
 }

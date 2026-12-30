@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Project** | SpendWise — Smart Expense Management & Analytics System |
 | **Owner** | Yash Ravindra Dalvi |
-| **Current Phase** | **Phase 7.1 — Complete (Pending Commit Approval)** |
+| **Current Phase** | **Phase 8 — Complete (Pending Review)** |
 | **Last Updated** | 2026-12-30 |
 
 ---
@@ -20,8 +20,8 @@
 | 5 | Transaction and Category APIs | **Approved (Committed & Pushed — `39169e0`)** | 6 `/categories` & 5 `/transactions` APIs, `MoneyUtils`/`StrictMoneyDeserializer`, JPA `Specification` + `@EntityGraph`, frontend services (**81/81** backend tests) |
 | 6 | Budget, Dashboard, Analytics & Reports APIs | **Approved (Committed & Pushed — `4bf0e82`)** | All remaining 18 endpoints (37/37 total): `/health`, `/budgets*`, `/dashboard/summary`, `/analytics/*`, `/reports/*` + safe CSV export, isolated `/auth/demo` & `/demo/reset`, 5 frontend services (**103/103** backend tests + live E2E) |
 | 7 | Frontend Development | **Complete (Verified)** | Full React 19 + Recharts UI, Light/Dark/System themes, WCAG 2.2 AA components, lazy-loaded routes, all 37 `/api/v1/` endpoints wired (**20/20** baseline Vitest tests) |
-| 7.1 | Premium UI/UX Redesign & Interactive Experience | **Complete (Pending Commit Approval)** | Fintech design system, custom monogram & favicon, alternating landing page, interactive Product & Analytics showcases, bento features, 4-step journey, animated FAQ accordion, Midnight Navy sidebar, split Auth layout, hero Available Balance card, `prefers-reduced-motion` scroll reveals (**103/103** backend, **27/27** frontend, live QA across 5 viewports) |
-| 8 | Frontend–Backend Integration | Not Started | API client with cookies/CSRF, auth guard, live CRUD, INR formatting, Demo Mode UX |
+| 7.1 | Premium UI/UX Redesign & Interactive Experience | **Approved (Committed & Pushed — `7bb51b5`)** | Fintech design system, custom monogram & favicon, alternating landing page, interactive Product & Analytics showcases, bento features, 4-step journey, animated FAQ accordion, Midnight Navy sidebar, split Auth layout, hero Available Balance card, `prefers-reduced-motion` scroll reveals |
+| 8 | Frontend–Backend Integration & Hardening | **Complete (Pending Review)** | All **37/37** `/api/v1/` endpoints verified live, `DEF-01`–`DEF-07` fixed (exact budget rounding, demo concurrency lock, expired-demo restart, loading-skeleton guards, CSV Blob error decode, multi-tab logout sync), **`106/106`** backend, **`31/31`** frontend, DB integrity + prod readiness docs |
 | 9 | Software Testing and Automation | Not Started | JaCoCo coverage, BVA, security audit, Postman/Newman, Selenium + TestNG POM suite |
 | 10 | Docker and CI/CD | Not Started | Dockerfiles, `docker-compose.yml` (MariaDB 11.4 LTS), GitHub Actions pipeline |
 | 11 | Production Deployment | Not Started | HTTPS reverse proxy, prod env secrets, demo seeding/cleanup, smoke checks |

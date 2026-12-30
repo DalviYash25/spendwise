@@ -43,7 +43,9 @@ public class DemoExpirationFilter extends OncePerRequestFilter {
         FilterChain filterChain
     ) throws ServletException, IOException {
         String uri = request.getRequestURI();
-        if ("/api/v1/auth/logout".equals(uri) || "/api/v1/auth/csrf".equals(uri)) {
+        if ("/api/v1/auth/logout".equals(uri)
+            || "/api/v1/auth/csrf".equals(uri)
+            || "/api/v1/auth/demo".equals(uri)) {
             filterChain.doFilter(request, response);
             return;
         }

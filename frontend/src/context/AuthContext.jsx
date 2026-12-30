@@ -10,6 +10,20 @@ import { startDemoSession, resetDemoData } from '../services/demoService';
 import { useTheme } from './ThemeContext';
 
 const AuthContext = createContext(null);
+const AUTH_CHANNEL_NAME = 'spendwise-auth';
+
+function broadcastAuthEvent(type) {
+  if (typeof BroadcastChannel === 'undefined') {
+    return;
+  }
+  try {
+    const channel = new BroadcastChannel(AUTH_CHANNEL_NAME);
+    channel.postMessage({ type });
+    channel.close();
+  } catch {
+    // Ignore restricted/private browser contexts where BroadcastChannel is unavailable.
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -25,6 +39,7 @@ export function AuthProvider({ children }) {
 
   const applyUser = useCallback(
     (nextUser) => {
+      userRef.current = nextUser;
       setUser(nextUser);
       if (nextUser?.themePreference) {
         setThemePreference(nextUser.themePreference);
@@ -90,13 +105,34 @@ export function AuthProvider({ children }) {
           wasDemo || /demo session has expired/i.test(serverMsg) ? 'demo' : 'session'
         );
       }
+      userRef.current = null;
       setUser(null);
     });
+
+    let authChannel = null;
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        authChannel = new BroadcastChannel(AUTH_CHANNEL_NAME);
+        authChannel.onmessage = (event) => {
+          if (event?.data?.type === 'LOGOUT') {
+            userRef.current = null;
+            setUser(null);
+            setAuthError(null);
+            setSessionExpiredNotice(false);
+          }
+        };
+      } catch {
+        authChannel = null;
+      }
+    }
 
     return () => {
       active = false;
       controller.abort();
       setUnauthorizedHandler(null);
+      if (authChannel) {
+        authChannel.close();
+      }
     };
   }, [applyUser]);
 
@@ -138,16 +174,20 @@ export function AuthProvider({ children }) {
     try {
       await logoutUser();
     } finally {
+      userRef.current = null;
       setUser(null);
       setAuthError(null);
       setSessionExpiredNotice(false);
+      broadcastAuthEvent('LOGOUT');
     }
   }, []);
 
   const clearSessionAfterPasswordChange = useCallback(async () => {
+    userRef.current = null;
     setUser(null);
     setAuthError(null);
     setSessionExpiredNotice(false);
+    broadcastAuthEvent('LOGOUT');
     try {
       await ensureCsrfToken(true);
     } catch {
