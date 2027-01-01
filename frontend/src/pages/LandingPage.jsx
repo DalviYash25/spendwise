@@ -28,6 +28,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import { ProductShowcase } from '../components/landing/ProductShowcase';
 import { AnalyticsShowcase } from '../components/landing/AnalyticsShowcase';
+import { Figure } from '../components/reactbits/Figure';
 import { FaqSection } from '../components/landing/FaqSection';
 import { extractApiError } from '../utils/errorUtils';
 
@@ -229,7 +230,7 @@ export function LandingPage() {
                     <span className="hero-window-dot" />
                     <span className="hero-window-dot" />
                   </span>
-                  <strong style={{ fontSize: '0.8rem', color: '#e2e8f0' }}>SpendWise Overview</strong>
+                  <strong style={{ fontSize: '0.8rem', color: 'var(--text)' }}>SpendWise Overview</strong>
                 </div>
                 <span className="hero-sample-tag">Sample Data</span>
               </div>
@@ -238,27 +239,27 @@ export function LandingPage() {
                 <div className="hero-preview-kpi">
                   <div className="hero-preview-kpi-label">Income</div>
                   <div className="hero-preview-kpi-val hero-preview-kpi-val--income tabular-nums">
-                    ₹65,000.00
+                    <Figure value={65000} prefix="₹" />
                   </div>
                 </div>
                 <div className="hero-preview-kpi">
                   <div className="hero-preview-kpi-label">Expenses</div>
                   <div className="hero-preview-kpi-val hero-preview-kpi-val--expense tabular-nums">
-                    ₹38,450.00
+                    <Figure value={38450} prefix="₹" />
                   </div>
                 </div>
                 <div className="hero-preview-kpi">
                   <div className="hero-preview-kpi-label">Rate</div>
-                  <div className="hero-preview-kpi-val tabular-nums">40.85%</div>
+                  <div className="hero-preview-kpi-val tabular-nums"><Figure value={40.85} suffix="%" /></div>
                 </div>
               </div>
 
               <div className="hero-chart-surface">
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#94a3b8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                   <span>6-month cash flow (illustrative)</span>
                   <span style={{ display: 'inline-flex', gap: 8 }}>
-                    <span style={{ color: '#34d399' }}>● In</span>
-                    <span style={{ color: '#fb7185' }}>● Out</span>
+                    <span style={{ color: 'var(--income)' }}>● In</span>
+                    <span style={{ color: 'var(--expense)' }}>● Out</span>
                   </span>
                 </div>
                 <div className="hero-bars" aria-hidden="true">
@@ -282,8 +283,8 @@ export function LandingPage() {
 
               <div className="hero-preview-rows">
                 <div className="hero-preview-row">
-                  <span style={{ color: '#e2e8f0', fontWeight: 600 }}>Groceries</span>
-                  <span className="tabular-nums" style={{ color: '#94a3b8' }}>₹6,800 / ₹10,000</span>
+                  <span style={{ color: 'var(--text)', fontWeight: 600 }}>Groceries</span>
+                  <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>₹6,800 / ₹10,000</span>
                 </div>
                 <div className="progress-track progress-track--slim" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'transparent' }} aria-hidden="true">
                   <div className="progress-fill progress-fill--income" style={{ width: '68%' }} />
@@ -530,7 +531,7 @@ export function LandingPage() {
                 >
                   <div className="step-num-row">
                     <span className="step-badge" aria-hidden="true">{step.num}</span>
-                    <Icon size={20} style={{ color: '#94a3b8' }} aria-hidden="true" />
+                    <Icon size={20} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
                   </div>
                   <h3 className="step-title">{step.title}</h3>
                   <p className="step-desc">{step.desc}</p>

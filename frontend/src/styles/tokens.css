@@ -1,7 +1,7 @@
 /* ==========================================================================
    SpendWise Phase 7.1 Design System Tokens
-   Brand: Midnight Navy #0B1628 · Royal Blue #2563EB · Emerald #059669
-          Teal #14B8A6 · Soft Ivory #F8FAFC · Amber #F59E0B
+   Brand: Midnight Navy #1c1b18 · Royal Blue #c8673f · Emerald #3f7a5a
+          Teal #3f7a5a · Soft Ivory #faf6ef · Amber #F59E0B
    ========================================================================== */
 
 :root {
@@ -56,141 +56,141 @@
   --duration-slow: 460ms;
 
   /* Fixed Brand Constants */
-  --navy-950: #07101f;
-  --navy-900: #0b1628;
-  --navy-800: #112240;
-  --navy-700: #1a3258;
-  --navy-border: rgba(148, 163, 184, 0.16);
-  --royal-blue: #2563eb;
-  --royal-blue-hover: #1d4ed8;
-  --emerald: #059669;
-  --emerald-hover: #047857;
-  --teal: #14b8a6;
+  --navy-950: #151411;
+  --navy-900: #1c1b18;
+  --navy-800: #1f3d2e;
+  --navy-700: #2b5340;
+  --navy-border: rgba(156, 149, 135, 0.16);
+  --royal-blue: #c8673f;
+  --royal-blue-hover: #a8522f;
+  --emerald: #3f7a5a;
+  --emerald-hover: #2f5e45;
+  --teal: #3f7a5a;
   --amber: #f59e0b;
 
   /* Brand & Semantic Accents (Light Mode) */
-  --primary: #059669;
-  --primary-hover: #047857;
-  --primary-soft: #d1fae5;
-  --primary-text: #065f46;
+  --primary: #3f7a5a;
+  --primary-hover: #2f5e45;
+  --primary-soft: #dce8df;
+  --primary-text: #1f3d2e;
 
-  --secondary: #2563eb;
-  --secondary-hover: #1d4ed8;
-  --secondary-soft: #dbeafe;
-  --secondary-text: #1e40af;
+  --secondary: #c8673f;
+  --secondary-hover: #a8522f;
+  --secondary-soft: #f4ddd0;
+  --secondary-text: #7a3a20;
 
-  --teal-soft: #ccfbf1;
-  --teal-text: #0f766e;
+  --teal-soft: #dce8df;
+  --teal-text: #2f5e45;
 
-  --income: #047857;
-  --income-soft: #d1fae5;
+  --income: #2f5e45;
+  --income-soft: #dce8df;
   --expense: #be123c;
   --expense-soft: #ffe4e6;
   --warning: #b45309;
   --warning-soft: #fef3c7;
-  --info: #1d4ed8;
-  --info-soft: #dbeafe;
+  --info: #a8522f;
+  --info-soft: #f4ddd0;
 
   /* Surfaces (Soft Ivory Light Mode) */
-  --bg: #f8fafc;
-  --bg-band: #f1f5f9;
+  --bg: #faf6ef;
+  --bg-band: #f2ece1;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --surface-hover: #f1f5f9;
+  --surface-subtle: #faf6ef;
+  --surface-hover: #f2ece1;
   --surface-raised: #ffffff;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: #e4dccd;
+  --border-strong: #cfc6b4;
 
-  --text: #0b1628;
-  --text-secondary: #334155;
-  --text-muted: #526071;
+  --text: #1c1b18;
+  --text-secondary: #403d34;
+  --text-muted: #65604f;
   --text-inverse: #ffffff;
 
-  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.32);
+  --focus-ring: 0 0 0 3px rgba(200, 103, 63, 0.32);
 
   /* Subtle, layered elevation */
-  --shadow-xs: 0 1px 2px rgba(11, 22, 40, 0.04);
-  --shadow-sm: 0 2px 6px rgba(11, 22, 40, 0.05), 0 1px 2px rgba(11, 22, 40, 0.03);
-  --shadow-md: 0 10px 26px rgba(11, 22, 40, 0.08), 0 2px 6px rgba(11, 22, 40, 0.04);
-  --shadow-lg: 0 24px 54px rgba(11, 22, 40, 0.14);
+  --shadow-xs: 0 1px 2px rgba(28, 27, 24, 0.04);
+  --shadow-sm: 0 2px 6px rgba(28, 27, 24, 0.05), 0 1px 2px rgba(28, 27, 24, 0.03);
+  --shadow-md: 0 10px 26px rgba(28, 27, 24, 0.08), 0 2px 6px rgba(28, 27, 24, 0.04);
+  --shadow-lg: 0 24px 54px rgba(28, 27, 24, 0.14);
 
   /* Chart Palette */
-  --chart-income: #059669;
+  --chart-income: #3f7a5a;
   --chart-expense: #e11d48;
-  --chart-net: #2563eb;
-  --chart-teal: #14b8a6;
+  --chart-net: #c8673f;
+  --chart-teal: #3f7a5a;
   --chart-amber: #f59e0b;
-  --chart-grid: #e2e8f0;
-  --chart-axis: #526071;
+  --chart-grid: #e4dccd;
+  --chart-axis: #65604f;
   --chart-tooltip-bg: #ffffff;
-  --chart-tooltip-border: #cbd5e1;
+  --chart-tooltip-border: #cfc6b4;
 
-  --skeleton-base: #e2e8f0;
-  --skeleton-shine: #f1f5f9;
+  --skeleton-base: #e4dccd;
+  --skeleton-shine: #f2ece1;
 
   /* Authenticated Sidebar (Midnight Navy rail) */
-  --sidebar-bg: #0b1628;
-  --sidebar-border: rgba(148, 163, 184, 0.14);
-  --sidebar-text: #cbd5e1;
+  --sidebar-bg: #1c1b18;
+  --sidebar-border: rgba(156, 149, 135, 0.14);
+  --sidebar-text: #cfc6b4;
   --sidebar-text-hover: #ffffff;
   --sidebar-hover-bg: rgba(255, 255, 255, 0.07);
-  --sidebar-active-bg: rgba(20, 184, 166, 0.16);
-  --sidebar-active-text: #5eead4;
-  --sidebar-active-border: #14b8a6;
+  --sidebar-active-bg: rgba(63, 122, 90, 0.16);
+  --sidebar-active-text: #a9cdb7;
+  --sidebar-active-border: #3f7a5a;
 }
 
 :root[data-theme='dark'] {
   /* Deep Midnight Navy Dark Mode */
   --bg: #081120;
   --bg-band: #0c172b;
-  --surface: #101e36;
+  --surface: #23221d;
   --surface-subtle: #142542;
   --surface-hover: #1a2f52;
   --surface-raised: #152745;
   --border: #1e3354;
   --border-strong: #2c466f;
 
-  --text: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-inverse: #0b1628;
+  --text: #faf6ef;
+  --text-secondary: #cfc6b4;
+  --text-muted: #9c9587;
+  --text-inverse: #1c1b18;
 
-  --primary: #10b981;
-  --primary-hover: #34d399;
-  --primary-soft: rgba(16, 185, 129, 0.16);
-  --primary-text: #6ee7b7;
+  --primary: #5f9a79;
+  --primary-hover: #7fb596;
+  --primary-soft: rgba(95, 154, 121, 0.16);
+  --primary-text: #a9cdb7;
 
-  --secondary: #3b82f6;
-  --secondary-hover: #60a5fa;
+  --secondary: #d9835c;
+  --secondary-hover: #e3a07f;
   --secondary-soft: rgba(59, 130, 246, 0.18);
-  --secondary-text: #93c5fd;
+  --secondary-text: #f0c3ac;
 
-  --teal-soft: rgba(20, 184, 166, 0.18);
-  --teal-text: #5eead4;
+  --teal-soft: rgba(63, 122, 90, 0.18);
+  --teal-text: #a9cdb7;
 
-  --income: #34d399;
-  --income-soft: rgba(16, 185, 129, 0.16);
+  --income: #7fb596;
+  --income-soft: rgba(95, 154, 121, 0.16);
   --expense: #fb7185;
   --expense-soft: rgba(244, 63, 94, 0.16);
   --warning: #fbbf24;
   --warning-soft: rgba(245, 158, 11, 0.16);
-  --info: #60a5fa;
+  --info: #e3a07f;
   --info-soft: rgba(59, 130, 246, 0.16);
 
-  --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.42);
+  --focus-ring: 0 0 0 3px rgba(227, 160, 127, 0.42);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.46);
   --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
 
-  --chart-income: #10b981;
+  --chart-income: #5f9a79;
   --chart-expense: #fb7185;
-  --chart-net: #60a5fa;
-  --chart-teal: #2dd4bf;
+  --chart-net: #e3a07f;
+  --chart-teal: #7fb596;
   --chart-amber: #fbbf24;
   --chart-grid: #1e3354;
-  --chart-axis: #94a3b8;
+  --chart-axis: #9c9587;
   --chart-tooltip-bg: #152745;
   --chart-tooltip-border: #2c466f;
 
@@ -198,7 +198,7 @@
   --skeleton-shine: #1f365c;
 
   --sidebar-bg: #060d18;
-  --sidebar-border: rgba(148, 163, 184, 0.12);
+  --sidebar-border: rgba(156, 149, 135, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

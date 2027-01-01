@@ -191,7 +191,7 @@ function ShowcasePreview({ tabId }) {
             <strong className="tabular-nums">₹26,550.00</strong>
           </div>
         </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', padding: '10px 12px', borderRadius: '8px', background: 'var(--navy-900)', color: '#cbd5e1', overflowX: 'auto' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', padding: '10px 12px', borderRadius: '8px', background: 'var(--navy-900)', color: '#cfc6b4', overflowX: 'auto' }}>
           <div>Date,Title,Category,Type,Amount</div>
           <div>2026-12-18,Groceries,Food,EXPENSE,2450.00</div>
           <div>2026-12-01,Monthly Salary,Salary,INCOME,65000.00</div>
@@ -202,9 +202,9 @@ function ShowcasePreview({ tabId }) {
 
   return (
     <div className="showcase-mock" aria-label="Sample dashboard interface preview">
-      <div style={{ borderRadius: '14px', padding: '16px', background: 'linear-gradient(135deg, #0b1628 0%, #112240 100%)', color: '#fff' }}>
+      <div style={{ borderRadius: '14px', padding: '16px', background: 'linear-gradient(135deg, #1c1b18 0%, #1f3d2e 100%)', color: '#fff' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.7rem', color: '#94a3b8', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 700 }}>
+          <span style={{ fontSize: '0.7rem', color: '#9c9587', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 700 }}>
             Available Balance
           </span>
           <span className="balance-scope-pill">All-Time</span>
@@ -268,7 +268,7 @@ export function ProductShowcase() {
               <span className="hero-window-dot" />
               <span className="hero-window-dot" />
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#94a3b8' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#9c9587' }}>
               spendwise.app{active.routeLabel}
             </span>
           </div>

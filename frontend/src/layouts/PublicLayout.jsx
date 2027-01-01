@@ -189,7 +189,7 @@ export function PublicLayout() {
             ))}
             <div className="pub-mobile-divider" />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 6px' }}>
-              <span style={{ fontSize: 'var(--text-sm)', color: '#cbd5e1', fontWeight: 600 }}>Theme</span>
+              <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', fontWeight: 600 }}>Theme</span>
               <div className="theme-toggle--dark">
                 <ThemeToggle />
               </div>
@@ -246,7 +246,7 @@ export function PublicLayout() {
               <Link to="/" aria-label="SpendWise home">
                 <BrandLogo tone="light" />
               </Link>
-              <p style={{ marginTop: 'var(--space-4)', fontSize: 'var(--text-sm)', color: '#94a3b8', maxWidth: '38ch', lineHeight: 1.65 }}>
+              <p style={{ marginTop: 'var(--space-4)', fontSize: 'var(--text-sm)', color: 'var(--text-muted)', maxWidth: '38ch', lineHeight: 1.65 }}>
                 A privacy-first personal expense management and analytics workspace built with exact
                 decimal precision in INR (₹). No bank logins or third-party trackers required.
               </p>
@@ -342,7 +342,7 @@ export function PublicLayout() {
           <div className="pub-footer-bottom">
             <span>
               SpendWise &middot; Designed &amp; engineered by{' '}
-              <strong style={{ color: '#e2e8f0' }}>Yash Ravindra Dalvi</strong>
+              <strong style={{ color: 'var(--text)' }}>Yash Ravindra Dalvi</strong>
             </span>
             <span>All ledger values displayed strictly in INR (₹) · Portfolio engineering project</span>
           </div>

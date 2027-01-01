@@ -42,12 +42,12 @@ const SAMPLE_MONTHLY = [
 ];
 
 const SAMPLE_CATEGORIES = [
-  { name: 'Rent & Housing', value: 16500, share: '42.91%', color: '#2563EB' },
-  { name: 'Groceries', value: 6800, share: '17.69%', color: '#059669' },
+  { name: 'Rent & Housing', value: 16500, share: '42.91%', color: '#c8673f' },
+  { name: 'Groceries', value: 6800, share: '17.69%', color: '#3f7a5a' },
   { name: 'Dining Out', value: 4325, share: '11.25%', color: '#F59E0B' },
-  { name: 'Utilities', value: 3825, share: '9.95%', color: '#14B8A6' },
+  { name: 'Utilities', value: 3825, share: '9.95%', color: '#3f7a5a' },
   { name: 'Transport', value: 3400, share: '8.84%', color: '#6366F1' },
-  { name: 'Other', value: 3600, share: '9.36%', color: '#64748B' },
+  { name: 'Other', value: 3600, share: '9.36%', color: '#777164' },
 ];
 
 const SAMPLE_BUDGETS = [
@@ -95,8 +95,8 @@ export function AnalyticsShowcase() {
             <AreaChart data={SAMPLE_TRENDS} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
               <defs>
                 <linearGradient id="landTrendGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#2563EB" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#2563EB" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="#c8673f" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#c8673f" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
@@ -107,7 +107,7 @@ export function AnalyticsShowcase() {
                 type="monotone"
                 dataKey="spending"
                 name="Sample Spending"
-                stroke="#2563EB"
+                stroke="#c8673f"
                 strokeWidth={2.5}
                 fill="url(#landTrendGrad)"
               />
